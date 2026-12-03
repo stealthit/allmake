@@ -27,7 +27,8 @@ export function middleware(request: NextRequest) {
     const pathname = request.nextUrl.pathname;
 
     // Static sample pages keep their own paths and bypass locale redirects.
-    if (pathname === "/websample" || pathname.startsWith("/websample/")) {
+    if (pathname === "/websample" || pathname.startsWith("/websample/") ||
+        pathname === "/sfax" || pathname.startsWith("/sfax/")) {
         return NextResponse.next();
     }
 

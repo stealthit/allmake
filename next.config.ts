@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    return [{ source: "/websample", destination: "/websample/index.html" }];
+    return [
+      { source: "/sfax", destination: "/sfax/index.html" },
+      { source: "/websample", destination: "/websample/index.html" },
+    ];
   },
 };
 
