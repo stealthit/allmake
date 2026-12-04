@@ -104,74 +104,94 @@ def qr_code(url,x,y,size):
     drawing=Drawing(size,size,transform=[size/(b[2]-b[0]),0,0,size/(b[3]-b[1]),0,0])
     drawing.add(widget);renderPDF.draw(drawing,c,x,H-y-size)
 
-# 1. Cover
+# 1. Cover: one clear promise, a substantial visual and a compact solution index.
 rect(0,0,W,H,'#F3F6F8');brand()
-txt(M,111,'MANUFACTURING SOLUTIONS',10.5,True,ACCENT)
-txt(M,151,'제조의 문제를,',35,True)
-txt(M,200,'작동하는 솔루션으로.',35,True,ACCENT)
-para(M,269,'스텔스인터렉티브가 제조 전문 파트너·솔루션 회사와 함께\n현장에 필요한 기능과 기술을 연결합니다.',CONTENT,13,leading=21)
-image(ASSETS/'factory.jpg',M,338,CONTENT,288,True)
-for i,t in enumerate(['MES · WMS','Big Data Platform','안전환경','그룹웨어 · 전자증빙','Vision AI','3D · Digital Twin']):
-    txt(M+(i%3)*174,665+(i//3)*35,t,11.5,True,MUTED)
-para(M,755,'스마트팩토리 AX 솔루션 · 회사소개 요약',CONTENT,10.5,MUTED)
+txt(M,113,'MANUFACTURING SOLUTIONS',10.5,True,ACCENT)
+txt(M,151,'제조의 문제를,',33,True)
+txt(M,198,'작동하는 솔루션으로.',33,True,ACCENT)
+para(M,265,'생산·물류 운영부터 데이터 분석, AI와 디지털트윈까지.\n스텔스인터렉티브가 현장에 필요한 솔루션을 구성하고 구축을 관리합니다.',CONTENT,11.8,leading=20)
+image(ASSETS/'factory.jpg',M,332,CONTENT,286,True)
+for i,(title,detail) in enumerate([('MES · WMS','생산·물류 운영'),('Big Data','제조 데이터 기반'),('안전환경','점검·개선조치'),('그룹웨어','결재·전자증빙'),('Vision AI','물류·불량 검출'),('Digital Twin','3D 시뮬레이션')]):
+    x=M+(i%3)*174;y=651+(i//3)*65
+    txt(x,y,title,12,True)
+    txt(x,y+22,detail,10.5,color=MUTED)
 footer(1)
 
-# 2. A single collaboration and delivery page
-header('PROJECT MANAGEMENT','소통과 관리는 한곳에서,\n실행은 분야별 전문가와.')
-rect(M,220,CONTENT,126,PALE_GREEN,'#BDD7C9',8)
-txt(M+22,239,'프로젝트 총괄 · 고객 소통 창구',12,True,GREEN)
-txt(M+22,271,'스텔스인터렉티브',25,True)
-para(M+22,312,'기획 · 일정 · 품질 관리 · 파트너 조율 · 통합 검수',CONTENT-44,12,GREEN)
-c.setStrokeColor(HexColor('#A2BEB0'));c.line(W/2,H-346,W/2,H-372)
-rect(M,372,CONTENT,191,PALE_BLUE,radius=8)
-center(388,'스텔스인터렉티브의 총괄 아래 분야별 실행',12,color=MUTED)
-partner_w=(CONTENT-48)/2
-for x,title,body in [(M+16,'제조업 파트너','공정·설비 분석\n현장 적용과 검증'),(M+32+partner_w,'솔루션 회사','제조·물류·안전·업무\n솔루션과 기술 구현')]:
-    rect(x,422,partner_w,120,'#FFFFFF',radius=6)
-    txt(x+16,439,title,17,True)
-    para(x+16,475,body,partner_w-32,12.5,leading=21)
-txt(M,607,'구축은 이렇게 진행합니다.',17,True)
-for i,(title,detail) in enumerate([('현장 진단','문제·데이터 확인'),('범위 설계','기능·연계 정의'),('우선 검증','핵심 기능 검증'),('구축·운영','교육·운영 개선')]):
-    x=M+i*(CONTENT/4)
-    txt(x,649,title,13,True,ACCENT)
-    para(x,677,detail,CONTENT/4-12,11.5,leading=18)
-para(M,751,'참여 파트너와 수행 범위는 프로젝트에 맞춰 구성합니다.',CONTENT,11,MUTED)
+# 2. A single substantive company / collaboration page.
+header('PROJECT MANAGEMENT','스텔스인터렉티브가 총괄하고,\n전문 파트너가 함께 구현합니다.')
+para(M,196,'고객 요구사항을 실행 가능한 범위로 정리하고,\n현장 적용부터 시스템 연계·통합 검수까지 관리합니다.',CONTENT,11.5,leading=19)
+rect(M,258,CONTENT,106,PALE_GREEN,radius=8)
+txt(M+20,275,'프로젝트 총괄 · 고객 소통',9.5,True,GREEN)
+txt(M+20,299,'스텔스인터렉티브',21,True)
+txt(M+20,337,'기획에서 현장 적용·검수까지',10.5,color=GREEN)
+for j,t in enumerate(['요구사항과 구축 범위 정리','일정·품질 관리와 파트너 조율','서비스 연계 및 통합 검수']):
+    txt(M+289,283+j*25,t,10.4,color=INK)
+partner_w=(CONTENT-18)/2
+for x,no,title,body,output in [(M,'01','제조업 파트너','공정·설비와 작업 흐름을 분석하고,\n현장 적용 조건과 운영 방식을 검증합니다.','공정 분석 · 현장 적용 · 검증'),(M+partner_w+18,'02','솔루션 회사','필요한 솔루션과 기술을 제공하고,\n기존 시스템·데이터와의 연계를 구현합니다.','솔루션 구성 · 기술 구현 · 연계')]:
+    rect(x,383,partner_w,139,PALE_BLUE,radius=6)
+    txt(x+16,399,no,10,True,ACCENT)
+    txt(x+40,396,title,16,True)
+    para(x+16,430,body,partner_w-32,10.7,leading=18)
+    txt(x+16,492,output,10.1,True,ACCENT)
+txt(M,553,'프로젝트에서 구체화하는 결과물',17,True)
+for i,(title,body) in enumerate([
+    ('구축 범위','필요한 기능, 사용자 화면과 기존 시스템의 연계 범위'),
+    ('검증 기준','샘플 데이터·현장 PoC의 확인 항목과 검수 기준'),
+    ('운영 방식','사용자 권한, 교육과 운영·개선 절차'),
+]):
+    y=587+i*45
+    line(M,y-8,W-M)
+    txt(M,y+1,title,11,True,ACCENT)
+    para(M+89,y+1,body,CONTENT-89,10.7,leading=16)
+txt(M,738,'진단 → 범위 설계 → 우선 검증 → 구축·운영',11.5,True)
+para(M,765,'참여 파트너와 수행 범위는 프로젝트에 맞춰 구성합니다.',CONTENT,9.5,MUTED)
 footer(2)
 
-# 3. All six solutions on one page, with linked visual examples.
-header('MANUFACTURING SOLUTIONS','제조현장에 필요한 6대 솔루션','화면은 가상 데이터로 구성한 솔루션 예시입니다.')
+# 3. Six readable solution briefs: trigger, concrete function and resulting workflow.
+header('MANUFACTURING SOLUTIONS','현장의 문제에서 출발하는 6대 솔루션')
+para(M,158,'각 화면을 클릭하면 해당 솔루션의 기능을 직접 확인할 수 있습니다.',CONTENT,10.7,MUTED,16)
 solutions=[
-    ('mes-wms','MES · WMS','작업지시·실적과 LOT·재고·출하 연결'),
-    ('big-data','Big Data Platform','PLC·MES 수집, Hadoop/HDFS 저장·분석'),
-    ('safety','안전환경 솔루션','모바일 점검·개선조치·환경 기록 관리'),
-    ('groupware','그룹웨어·전자증빙','품의·전자증빙·결재와 ERP 업무 연계'),
-    ('vision-ai','Vision AI','물류 인식·OCR 및 제품 불량 후보 검출'),
-    ('digital-twin','3D 시뮬레이션·디지털트윈','3D 가상 조건 비교와 현장 데이터 연결'),
+    ('mes-wms','MES · WMS','생산·물류 운영','#326B53','생산 실적과 재고가 따로 관리될 때','작업지시·실적·LOT 추적·재고·출하 관리','현장 실적에서 출하까지 한 흐름으로'),
+    ('big-data','Big Data Platform','제조 데이터 기반','#26768B','설비·시스템 데이터가 흩어져 있을 때','PLC·MES 수집, Hadoop/HDFS 저장·분석','수집·저장·분석을 하나의 기반으로'),
+    ('safety','안전환경 솔루션','점검·개선조치','#A4772D','점검 후 개선조치의 진행이 보이지 않을 때','모바일 점검·위험 등록·담당 배정·조치 확인','점검부터 개선까지 이력으로 관리'),
+    ('groupware','그룹웨어·전자증빙','결재·업무 연계','#5F6393','증빙과 결재 결과를 반복 입력할 때','구매·품의·증빙·승인과 ERP 업무 연계','현장 요청에서 회계 처리까지 연결'),
+    ('vision-ai','Vision AI','물류·불량 Detection','#6E5B91','물류 이동·외관 검사를 수기로 남길 때','객체·라벨 OCR, 불량 후보 검출·작업자 확인','영상의 인식 결과를 물류·품질 기록으로'),
+    ('digital-twin','3D · Digital Twin','시뮬레이션·가상 검증','#367675','실제 설비 변경 전 조건을 비교해야 할 때','3D 모델·조건별 시뮬레이션·실제 이력 연계','가상 조건 비교 후 현장에서 검증'),
 ]
-gap=12;cw=(CONTENT-gap)/2;ch=194
-for i,(key,title,detail) in enumerate(solutions):
+gap=14;cw=(CONTENT-gap)/2;ch=190
+for i,(key,title,category,color,problem,function,result) in enumerate(solutions):
     x=M+(i%2)*(cw+gap);y=185+(i//2)*(ch+gap)
     rect(x,y,cw,ch,'#FFFFFF',LINE,6)
-    txt(x+10,y+12,title,14,True)
-    image(BASE/'research/solution_images_20261204'/f'{key}.jpg',x+10,y+36,cw-20,110)
-    para(x+10,y+155,detail,cw-20,10.8,MUTED,15)
+    rect(x,y,3,ch,color)
+    txt(x+13,y+10,title,13,True)
+    txt(x+13,y+29,category,9.3,color=color)
+    image(BASE/'research/solution_images_20261204'/f'{key}.jpg',x+13,y+48,cw-26,82)
+    para(x+13,y+137,problem,cw-26,9.3,MUTED,13)
+    para(x+13,y+154,function,cw-26,9.2,INK,13)
+    txt(x+13,y+173,result,8.9,True,color)
     c.linkURL(SITE+'#experience/'+key,(x,H-y-ch,x+cw,H-y),relative=0)
+txt(M,790,'화면과 데이터는 솔루션 이해를 돕기 위한 가상 예시입니다.',8.5,color=MUTED)
 footer(3)
 
-# 4. Closing page
-rect(0,0,W,H,'#F3F6F8')
-logo_h=42;brand((W-logo_h*830/154)/2,138,logo_h)
-center(287,'감사합니다.',36,True)
-center(364,'우리 공장에 필요한',22,True)
-center(399,'솔루션부터 이야기해 주세요.',22,True)
-center(463,'min@stealthinteractive.co.kr',15,color=MUTED)
-button_w=240;button_x=(W-button_w)/2
-rect(button_x,512,button_w,45,PALE_GREEN,'#BDD7C9',7)
-center(526,'솔루션 화면 체험하기',13.5,True,GREEN)
-c.linkURL(SITE,(button_x,H-557,button_x+button_w,H-512),relative=0)
-qr_code(SITE,(W-94)/2,587,94)
-center(702,'www.stealthinteractive.co.kr/sfax',11.5,color=ACCENT)
-c.linkURL(SITE,(130,H-724,W-130,H-696),relative=0)
+# 4. A useful closing page: consultation brief and an immediate next action.
+rect(0,0,W,H,'#F3F6F8');brand()
+txt(M,113,'LET’S BUILD YOUR NEXT FACTORY',10.5,True,ACCENT)
+txt(M,158,'우리 공장의 다음 변화,',30,True)
+txt(M,202,'필요한 솔루션부터.',30,True,ACCENT)
+para(M,270,'현장의 과제와 현재 시스템을 알려주세요.\n필요한 기능과 연계 범위를 함께 정리하겠습니다.',CONTENT,12,leading=21)
+rect(M,347,CONTENT,144,'#FFFFFF',radius=8)
+txt(M+22,367,'상담 시 함께 확인할 내용',15,True)
+for i,(title,body) in enumerate([('현장의 과제','개선하고 싶은 공정과 반복 업무'),('현재 시스템','ERP·MES·WMS, 설비와 보유 데이터'),('희망 범위','필요한 기능, 우선순위와 일정')]):
+    txt(M+22,404+i*25,title,10.5,True,ACCENT)
+    txt(M+119,404+i*25,body,10.5,color=MUTED)
+txt(M,530,'프로젝트 상담',11,True,ACCENT)
+txt(M,555,'min@stealthinteractive.co.kr',18,True)
+c.linkURL(SITE+'#contact',(M,H-584,W-M,H-527),relative=0)
+txt(M,601,'www.stealthinteractive.co.kr/sfax',11.5,color=MUTED)
+qr_code(SITE+'#contact',W-M-102,628,102)
+txt(M,655,'감사합니다.',25,True)
+para(M,702,'웹에서 여섯 솔루션을 직접 체험하고,\n프로젝트 상담을 남기실 수 있습니다.',CONTENT-130,11,MUTED,19)
+c.linkURL(SITE,(M,H-746,W-M,H-595),relative=0)
 footer(4)
 c.save()
 
