@@ -1,45 +1,42 @@
-/* Equal role cards: one project lead, specialist execution. */
-.pm-section{position:relative;background:#fff;padding-block:80px 64px;border-top:1px solid #e2e9e8}
-.pm-legacy-anchor{position:absolute;top:0;left:0;width:0;height:0}
-.pm-heading{gap:48px;align-items:flex-end;margin-bottom:36px}
-.pm-heading h2{font-size:clamp(30px,3vw,42px);line-height:1.35;color:#173747}
-.pm-heading .eyebrow{font-size:14px;letter-spacing:.1em;color:#477183}
-.pm-heading .section-intro{font-size:16px;line-height:1.8;max-width:430px;color:#526b74}
-.pm-blueprint{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.pm-lane{min-width:0;display:flex;flex-direction:column;padding:28px;background:#f3f6f8;border:1px solid transparent;border-radius:10px;color:#173747}
-.pm-lane.pm-lead{background:#edf5f1;border-color:#b9d5c8}
-.pm-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px;margin-bottom:26px}
-.pm-role{font-size:14px;line-height:1.6;font-weight:500;color:#526e7b}
-.pm-lead .pm-role{color:#286d54}
-.pm-visual{display:flex;align-items:center;flex:none;color:#49768a}
-.pm-visual svg{display:block;width:36px;height:36px}
-.pm-lead .pm-visual{color:#35775e}
-.pm-blueprint h3{font-size:24px;line-height:1.5;letter-spacing:-.035em;font-weight:600;color:#173747;margin:0 0 12px}
-.pm-blueprint .pm-lane-copy{font-size:16px;line-height:1.8;color:#526b74;margin:0 0 24px;min-height:58px;word-break:keep-all}
-.pm-tasks{list-style:none;padding:0;margin:auto 0 0;display:grid;gap:6px}
-.pm-tasks li{font-size:14px;line-height:1.8;color:#405e6b;word-break:keep-all}
-.pm-lead .pm-tasks li{color:#32684f}
-.pm-footnote{font-size:13px;line-height:1.8;color:#60777d;margin:20px 0 0}
-@media(max-width:1000px) and (min-width:761px){.pm-lane{padding:22px 20px}.pm-blueprint{gap:14px}.pm-blueprint h3{font-size:21px}.pm-blueprint .pm-lane-copy{min-height:87px}.pm-tasks{min-height:76px}}
-@media(max-width:760px){
- .pm-section{padding-block:56px 44px}
- .pm-heading{display:block;margin-bottom:28px}
- .pm-heading h2{font-size:30px}
- .pm-heading .section-intro{margin-top:18px}
- .pm-blueprint{grid-template-columns:1fr;gap:14px}
- .pm-lane{padding:24px}
- .pm-card-top{margin-bottom:18px}
- .pm-blueprint h3{font-size:24px}
- .pm-blueprint .pm-lane-copy{min-height:0;margin-bottom:20px}
- .pm-footnote{margin-top:18px}
-}
-/* Navigation follows the same sections and sample routes as the content. */
+/* One lead above two specialist execution teams. */
 html{scroll-padding-top:var(--sf-header-offset,100px)}
-.site-header #navigation>a{position:relative;font-weight:400;transition:color .15s}
-.site-header #navigation>a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;background:#26768b;transform:scaleX(0);transform-origin:left;transition:transform .15s}
-.site-header #navigation>a[aria-current=location]{color:#1d647c}
-.site-header #navigation>a[aria-current=location]::after{transform:scaleX(1)}
-.site-header #navigation>.nav-cta[aria-current=location]{background:#edf4f5;border-color:#458297;color:#1d647c}
-
-@media(max-width:760px){.site-header #navigation.open>a[aria-current=location]:not(.nav-cta){background:#edf4f5;color:#1d647c;border-radius:3px}.site-header #navigation.open>a::after{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-header #navigation>a,.site-header #navigation>a::after{transition:none}}
+.pm-section{position:relative;background:#fff;padding-block:48px 40px;border-top:1px solid #e2e9e8}
+.pm-legacy-anchor{position:absolute;top:0;left:0;width:0;height:0}
+.pm-heading{margin-bottom:26px;text-align:center}
+.pm-heading .eyebrow{font-size:14px;letter-spacing:.1em;color:#477183}
+.pm-heading h2{font-size:clamp(30px,3vw,40px);line-height:1.35;color:#173747;margin:0}
+.pm-organization{max-width:960px;margin-inline:auto}
+.pm-owner{position:relative;display:flex;align-items:center;justify-content:center;gap:24px;padding:22px 28px;max-width:720px;margin-inline:auto;border:1px solid #a5c8ba;border-radius:10px;background:#edf5f1}
+.pm-owner-icon{flex:none;width:44px;height:44px;color:#35775e}
+.pm-owner-icon svg{display:block;width:100%;height:100%}
+.pm-role{font-size:14px;line-height:1.6;font-weight:500;color:#326b53;margin:0 0 8px}
+.pm-section .pm-owner h3{font-size:28px;line-height:1.4;letter-spacing:-.035em;font-weight:600;color:#173747;margin:0 0 10px}
+.pm-owner-scope{font-size:16px;line-height:1.8;color:#426758;margin:0;word-break:keep-all}
+.pm-execution{position:relative;margin-top:28px;padding:20px 24px 24px;background:#f3f6f8;border-radius:10px}
+.pm-execution::before{content:"";position:absolute;left:50%;top:-28px;height:28px;width:1px;background:#9ab9ad}
+.pm-execution-label{font-size:14px;line-height:1.6;text-align:center;color:#526e79;margin:0 0 16px}
+.pm-partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pm-partner{display:flex;align-items:center;gap:18px;background:#fff;border-radius:7px;min-width:0;padding:24px}
+.pm-partner>svg{width:36px;height:36px;flex:none;color:#49768a}
+.pm-section .pm-partner h3{font-size:23px;line-height:1.5;font-weight:600;letter-spacing:-.035em;color:#173747;margin:0 0 7px}
+.pm-partner p{font-size:16px;line-height:1.8;color:#526b74;margin:0;word-break:keep-all}
+.pm-footnote{font-size:13px;line-height:1.8;color:#60777d;margin:20px 0 0;text-align:center}
+@media(max-width:1000px) and (min-width:761px){.pm-partner{padding:22px 18px;gap:12px}.pm-partners{gap:18px}.pm-section .pm-partner h3{font-size:22px}}
+@media(max-width:760px){
+ .pm-section{padding-block:48px 40px}
+ .pm-heading{margin-bottom:26px;text-align:left}
+ .pm-heading h2{font-size:29px}
+ .pm-owner{padding:24px;display:block}
+ .pm-owner-icon{display:none}
+ .pm-section .pm-owner h3{font-size:25px}
+ .pm-owner-scope{font-size:16px}
+ .pm-execution{margin-top:24px;padding:20px 16px 16px}
+ .pm-execution::before{height:24px;top:-24px}
+ .pm-execution-label{font-size:13px;margin-bottom:16px}
+ .pm-partners{grid-template-columns:1fr;gap:12px}
+ .pm-partner{padding:20px 16px;gap:14px}
+ .pm-partner>svg{width:30px;height:30px}
+ .pm-section .pm-partner h3{font-size:22px}
+ .pm-footnote{text-align:left;margin-top:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
