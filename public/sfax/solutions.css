@@ -1,0 +1,63 @@
+/* STEALTH-led manufacturing solution catalogue. */
+.stealth-brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px;text-decoration:none;flex:none}
+.stealth-brand .logo-frame{--logo-h:25px;margin:0}
+.stealth-brand-sub{font:10px/1.4 AXsans,Arial,sans-serif;letter-spacing:2.1px;color:#375c72}
+.hero .hero-section-title{font-size:28px}
+.hero .hero-pdf-link{color:#245f7b;font-size:15px;line-height:1.6;border-bottom:1px solid #5c8396;padding:5px 0;text-decoration:none}
+.ecosystem-section{background:#f0f5f7;border-block:1px solid #d9e5e9}
+.ecosystem-section .section-heading{margin-bottom:30px}
+.ecosystem-hub{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:27px 30px;background:#14364b;color:#fff;border-radius:12px}
+.ecosystem-hub strong{font:700 23px/1.4 Arial,sans-serif;letter-spacing:.3px}
+.ecosystem-hub span{font-size:16px;color:#d4e3eb;line-height:1.7}
+.ecosystem-partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.ecosystem-partners article{padding:24px 26px;background:#fff;border:1px solid #d6e3e8;border-radius:10px}
+.ecosystem-partners h3{font-size:19px;margin:0 0 11px;color:#193e52}
+.ecosystem-partners p{font-size:16px;color:#516b7c;line-height:1.8;margin:0}
+.ecosystem-note{font-size:14px;line-height:1.8;color:#536d7e;margin:19px 0 0}
+.solution-catalog .section-heading{margin-bottom:28px}
+.solution-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.solution-index a{padding:15px 18px;background:#f4f7f8;border:1px solid #d9e4e8;border-radius:8px;font-size:15px;color:#25495e;font-weight:600;line-height:1.6}
+.solution-index a:hover{background:#e8f0f3;border-color:#8dacbc}
+.solution-scope-note{font-size:14px;color:#536d7e;margin:19px 0 30px;line-height:1.9}
+.solution-list{display:grid;gap:24px}
+.solution-card{scroll-margin-top:125px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:40px;padding:34px 36px;border:1px solid #d6e2e6;border-radius:16px;background:#fff;box-shadow:0 8px 30px #12384b05}
+.solution-copy{min-width:0}
+.solution-category{font:700 12px/1.7 Arial,sans-serif;letter-spacing:1.2px;color:var(--solution-accent);margin:0 0 10px}
+.solution-copy h3{font-size:27px;line-height:1.45;color:#183447;letter-spacing:-.7px;margin:0 0 13px}
+.solution-headline{font-size:18px;line-height:1.7;color:var(--solution-accent);font-weight:600;margin:0 0 13px}
+.solution-problem{font-size:16px;line-height:1.85;color:#536a79;margin:0 0 21px}
+.solution-features{padding:0;margin:0;list-style:none;display:grid;gap:14px}
+.solution-features li{padding-left:16px;border-left:2px solid #d8e5e8}
+.solution-features strong{font-size:16px;line-height:1.7;color:#27495b;display:block;margin-bottom:2px}
+.solution-features span{font-size:16px;line-height:1.8;color:#536a79;display:block}
+.solution-flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
+.solution-flow span{font-size:13px;line-height:1.6;color:#3e6173;background:#f0f5f7;border-radius:5px;padding:6px 10px}
+.solution-demo-link{border:0;background:none;color:var(--solution-accent);font-size:15px;font-weight:650;line-height:1.7;border-bottom:1px solid currentColor;margin-top:20px;padding:0 0 3px}
+.solution-visuals{min-width:0;display:grid;align-content:start;gap:22px;padding-top:6px}
+.solution-visuals figure{margin:0;min-width:0}
+.solution-visuals img{display:block;width:100%;object-fit:contain;background:#f5f7f8;border:1px solid #d9e3e7;border-radius:8px}
+.solution-reference{order:0}
+.solution-reference img{height:145px;padding:9px}
+.solution-mockup{order:1;width:85%;justify-self:end}
+.solution-mockup img{height:auto;aspect-ratio:16/9}
+.solution-visuals figcaption{font-size:12px;line-height:1.8;color:#536d7d;margin-top:9px}
+.solution-mockup figcaption span{display:block;font-size:12px;font-weight:650;color:#71521f;margin-bottom:2px}
+.manufacturing-switch{display:flex;gap:8px;margin:-2px 0 19px}
+.manufacturing-switch button{padding:9px 15px;background:#fff;border:1px solid #d0ddd3;border-radius:6px;color:#45624e;font-size:14px}
+.manufacturing-switch button[aria-pressed=true]{background:#e5f1e8;border-color:#5a9270;color:#215a3b;font-weight:650}
+.demo-shell[data-view=bigdata]{--demo-accent:#286982;--demo-tint:#e6f2f7}
+.demo-shell[data-view=groupware]{--demo-accent:#62568e;--demo-tint:#f0edf8}
+.demo-stage .data-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:20px 0}
+.data-flow span{padding:16px 12px;background:#e9f1f4;border:1px solid #cfdee5;border-radius:7px;color:#315d72;font-size:14px;text-align:center}
+.demo-table-wrap{overflow-x:auto;max-width:100%}
+.demo-table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;color:#4d6255;text-align:left}
+.demo-table th,.demo-table td{padding:12px 10px;border-bottom:1px solid #e2e9e1;white-space:nowrap}
+.demo-table th{color:#344e40;background:#f2f6f1;font-weight:650}
+.demo-table caption{text-align:left;padding-bottom:10px;font-size:13px;color:#536d7e}
+.demo-stage .review-state{padding:12px 15px;background:#eeeaf7;color:#584779;border-radius:6px;font-size:16px;line-height:1.7;margin:13px 0}
+.demo-stage .environment-records{margin-top:18px}
+.demo-stage .approval-steps{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+.approval-steps span{background:#f2eff9;border:1px solid #ddd6ec;color:#5b4e7f;border-radius:6px;font-size:13px;padding:7px 9px}
+@media(max-width:1100px){.solution-card{gap:26px;padding:29px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.solution-copy h3{font-size:24px}.ecosystem-hub{flex-direction:column;align-items:flex-start;gap:10px}.solution-visuals{gap:20px}.solution-mockup{width:100%}}
+@media(max-width:760px){.stealth-brand .logo-frame{--logo-h:22px}.stealth-brand-sub{font-size:8px;letter-spacing:1.5px}.hero .hero-section-title{font-size:22px;line-height:1.4}.solution-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.solution-index a{font-size:14px;padding:12px 10px}.solution-card{grid-template-columns:1fr;padding:23px 20px;gap:23px;border-radius:12px}.solution-copy h3{font-size:24px}.solution-headline{font-size:17px}.solution-visuals{grid-template-columns:1fr 1fr;align-items:start;gap:13px}.solution-reference,.solution-mockup{width:100%;order:0}.solution-reference img{height:auto;aspect-ratio:16/9;padding:5px}.solution-visuals figcaption,.solution-mockup figcaption span{font-size:12px}.ecosystem-partners{grid-template-columns:1fr;gap:11px}.ecosystem-partners article{padding:21px}.ecosystem-hub{padding:23px 21px}.ecosystem-hub strong{font-size:21px}.ecosystem-hub span{font-size:15px}.manufacturing-switch button{padding:9px 11px;font-size:14px}.demo-stage .data-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-table{font-size:13px}.demo-table th,.demo-table td{padding:10px 8px}.solution-scope-note{font-size:14px}.footer .stealth-brand .logo-frame{--logo-h:24px}}
+

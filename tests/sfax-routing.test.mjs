@@ -28,12 +28,16 @@ test('styles, fonts, dynamic 3D modules and supplied images resolve under SFAX',
   for (const [path, type] of [
     ['/sfax/styles.css', /text\/css/],
     ['/sfax/concept.css', /text\/css/],
+    ['/sfax/solutions.css', /text\/css/],
     ['/sfax/app.js', /javascript/],
     ['/sfax/warehouse-scene.js', /javascript/],
     ['/sfax/assets/vendor/three/three.module.js', /javascript/],
     ['/sfax/assets/vendor/three/three.core.js', /javascript/],
     ['/sfax/assets/ax-regular.woff2', /font|woff/],
     ['/sfax/assets/factory.jpg', /image/],
+    ['/sfax/assets/partner-safety.jpg', /image/],
+    ['/sfax/assets/partner-groupware.jpg', /image/],
+    ...['mes-wms','big-data','safety','groupware','vision-ai','digital-twin'].map(key => ['/sfax/assets/solution-examples/' + key + '.webp', /image\/webp/]),
   ]) {
     const response = await read(path);
     assert.equal(response.status, 200, path);
@@ -43,7 +47,7 @@ test('styles, fonts, dynamic 3D modules and supplied images resolve under SFAX',
 
 test('downloaded brochures exactly match the reviewed 16-page export', async () => {
   const expected = createHash('sha256').update(await readFile(new URL('../public/sfax/assets/제조AX_솔루션_소개자료.pdf', import.meta.url))).digest('hex');
-  for (const name of ['제조AX_솔루션_소개자료.pdf', '제조AX_공동제안_소개자료.pdf']) {
+  for (const name of ['제조AX_솔루션_소개자료.pdf', '제조AX_공동제안_소개자료.pdf', '스텔스인터렉티브_스마트팩토리_AX_솔루션.pdf']) {
     const response = await read('/sfax/assets/' + encodeURIComponent(name));
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type'), /application\/pdf/);
