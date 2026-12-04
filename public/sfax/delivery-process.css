@@ -15,14 +15,14 @@
 .process-kicker{font:500 10px/1.5 AXSans,sans-serif;letter-spacing:.12em;color:var(--phase-color);margin:0 0 8px}
 .process-section .process-phase h3{color:#193a4a;font-size:25px;line-height:1.4;letter-spacing:-.04em;margin:0 0 17px}
 .process-section .process-promise{font-size:16px;line-height:1.7;font-weight:500;color:#375761;margin:0 0 10px;letter-spacing:-.035em}
-.process-section .process-description{font-size:15px;line-height:1.9;color:#687b81;margin:0 0 24px;word-break:keep-all}
+.process-section .process-description{font-size:15px;line-height:1.9;color:#596f76;margin:0 0 24px;word-break:keep-all}
 .process-output{width:100%;display:flex;flex-direction:column;gap:5px;border-top:1px solid #d9dfd9;padding:15px 0 0;margin-top:auto}
-.process-output>span{font-size:10px;line-height:1.5;color:#83918d;letter-spacing:.04em}
+.process-output>span{font-size:10px;line-height:1.5;color:#5c7067;letter-spacing:.04em}
 .process-output strong{font-size:14px;line-height:1.7;font-weight:500;color:var(--phase-color)}
 .process-management{display:flex;align-items:center;gap:28px;padding:20px 0 0;margin-top:36px;border-top:1px solid #d9dfd9}
 .process-management-label{display:flex;align-items:center;gap:9px;flex:none;font-size:13px;font-weight:500;color:#346757}
 .process-management-label svg{width:21px;height:21px}
-.process-management p{font-size:13px;line-height:1.8;color:#7a8986;margin:0}
+.process-management p{font-size:13px;line-height:1.8;color:#62746e;margin:0}
 @media(max-width:1050px) and (min-width:701px){
  .process-roadmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px}
  .process-phase:nth-child(2) .process-node::after{display:none}
@@ -61,9 +61,9 @@
 .native-dialog .demo-intro{position:sticky;top:-1px;z-index:6;background:#fff;border:1px solid #d2dcdf;border-radius:8px;box-shadow:0 3px 12px #1b3a4810}
 .native-dialog .demo-dialog-header{position:static;background:transparent;border:0;padding:17px 20px 9px;gap:20px}
 .native-dialog .demo-dialog-header>div{flex-wrap:wrap;gap:9px 16px}
-.native-dialog .demo-dialog-header>div>span{background:#edf3f0;color:#58766c;border-radius:3px;font-size:10px;letter-spacing:.08em;padding:4px 8px}
+.native-dialog .demo-dialog-header>div>span{background:#edf3f0;color:#47695c;border-radius:3px;font-size:10px;letter-spacing:.08em;padding:4px 8px}
 .native-dialog .demo-dialog-header h2{font-size:18px}
-.native-dialog #demo-dialog-note{background:transparent;font-size:12px;line-height:1.8;color:#79878a;padding:0 20px 17px;margin:0}
+.native-dialog #demo-dialog-note{background:transparent;font-size:12px;line-height:1.8;color:#5b6f72;padding:0 20px 17px;margin:0}
 .native-dialog .dialog-workspace{overflow:clip;padding:0;border:1px solid #bdcbd0;border-radius:8px;background:#fff;box-shadow:0 5px 20px #17344010}
 .native-dialog #implemented-sample{overflow:clip}
 @media(max-width:760px){
@@ -73,8 +73,10 @@
  .native-dialog .demo-dialog-header>div{display:flex;gap:7px}
  .native-dialog .demo-dialog-header h2{font-size:15px}
  .native-dialog .demo-dialog-header>div>span{font-size:8px;letter-spacing:.03em;padding:3px 5px;white-space:normal}
- .native-dialog #demo-dialog-note{font-size:10px;padding:0 12px 12px;line-height:1.8}
+ .native-dialog #demo-dialog-note{font-size:11px;padding:0 12px 12px;line-height:1.8}
  .native-dialog .demo-dialog-close{width:36px;height:36px;flex:none}
  .native-dialog .dialog-workspace{border-radius:6px}
 }
 @media print{.process-section.delivery-section{background:#fff;padding:30px 0}.process-phase{break-inside:avoid}}
+
+.process-section .process-phase:nth-child(3) .process-kicker,.process-section .process-phase:nth-child(3) .process-output strong{color:#8c6324}
