@@ -1,25 +1,25 @@
 /* A continuous process, with one consistent baseline for each phase. */
-.process-section.delivery-section{padding:80px 0 64px;background:#f7f6f2;border-block:1px solid #e4e5df}
+.process-section.delivery-section{padding:80px 0 64px;background:#f7f6f2;border-block:0}
 .process-section .process-heading{margin-bottom:48px;align-items:flex-end}
 .process-section .process-heading h2{font-size:clamp(32px,3.2vw,44px);line-height:1.3;color:#17384a}
 .process-section .eyebrow{color:#5a777e;font-size:12px;letter-spacing:.12em}
 .process-intro{margin:0 0 3px;font-size:16px;line-height:1.9;color:#65767b;max-width:360px}
 .process-roadmap{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:0;padding:0;isolation:isolate}
 .process-phase{min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start}
-.process-node{display:flex;align-items:center;width:100%;position:relative;margin-bottom:24px}
-.process-node::after{content:"";position:absolute;left:88px;right:-32px;top:35px;height:1px;background:#cbd5d0;z-index:-1}
+.process-node{display:flex;align-items:center;width:100%;position:relative;margin-bottom:20px}
+.process-node::after{content:none}
 .process-phase:last-child .process-node::after{display:none}
-.process-symbol{width:72px;height:72px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:var(--phase-color);flex:none}
+.process-symbol{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:var(--phase-color);flex:none}
 .process-symbol svg{width:34px;height:34px;overflow:visible}
 .process-index{display:none;margin-left:auto;padding:0 8px 0 12px;background:#f7f6f2;font-size:27px;line-height:1;font-weight:400;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#a0afad}
-.process-kicker{font:500 10px/1.5 AXSans,sans-serif;letter-spacing:.12em;color:var(--phase-color);margin:0 0 8px}
+.process-kicker{font:500 11px/1.5 AXSans,sans-serif;letter-spacing:.12em;color:var(--phase-color);margin:0 0 8px}
 .process-section .process-phase h3{color:#193a4a;font-size:25px;line-height:1.4;letter-spacing:-.04em;margin:0 0 17px}
 .process-section .process-promise{font-size:16px;line-height:1.7;font-weight:500;color:#375761;margin:0 0 10px;letter-spacing:-.035em}
 .process-section .process-description{font-size:15px;line-height:1.9;color:#596f76;margin:0 0 24px;word-break:keep-all}
-.process-output{width:100%;display:flex;flex-direction:column;gap:5px;border-top:1px solid #d9dfd9;padding:15px 0 0;margin-top:auto}
+.process-output{width:100%;display:flex;flex-direction:column;gap:5px;border:0;padding:0;margin-top:auto}
 .process-output>span{font-size:10px;line-height:1.5;color:#5c7067;letter-spacing:.04em}
 .process-output strong{font-size:14px;line-height:1.7;font-weight:500;color:var(--phase-color)}
-.process-management{display:flex;align-items:center;gap:28px;padding:20px 0 0;margin-top:36px;border-top:1px solid #d9dfd9}
+.process-management{display:flex;align-items:center;gap:28px;padding:20px 0 0;margin-top:36px;border:0}
 .process-management-label{display:flex;align-items:center;gap:9px;flex:none;font-size:13px;font-weight:500;color:#346757}
 .process-management-label svg{width:21px;height:21px}
 .process-management p{font-size:13px;line-height:1.8;color:#62746e;margin:0}
@@ -37,17 +37,17 @@
  .process-intro{font-size:14px;line-height:1.85;margin-top:18px;max-width:320px}
  .process-intro br{display:none}
  .process-roadmap{display:block}
- .process-phase{display:block;padding:0 0 30px 82px;min-height:232px}
- .process-phase:not(:last-child)::before{content:"";position:absolute;left:28px;top:67px;bottom:8px;width:1px;background:#cbd5d0}
- .process-node{position:absolute;left:0;top:0;width:58px;margin:0}
- .process-symbol{width:58px;height:58px}
+ .process-phase{display:block;padding:0 0 32px 62px;min-height:0}
+ .process-phase:not(:last-child)::before{content:none}
+ .process-node{position:absolute;left:0;top:0;width:40px;margin:0}
+ .process-symbol{width:40px;height:40px}
  .process-symbol svg{width:29px;height:29px}
  .process-node::after,.process-index{display:none}
  .process-kicker{font-size:10px;margin:0 0 5px}
  .process-section .process-phase h3{font-size:23px;margin-bottom:12px}
  .process-section .process-promise{font-size:15px;line-height:1.6;margin-bottom:8px}
  .process-section .process-description{font-size:14px;line-height:1.85;margin-bottom:16px}
- .process-output{padding-top:11px;gap:3px}
+ .process-output{padding-top:0;gap:3px}
  .process-output>span{font-size:10px}
  .process-output strong{font-size:13px}
  .process-management{display:block;margin-top:0;padding-top:20px}
