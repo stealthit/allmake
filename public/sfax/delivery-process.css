@@ -1,0 +1,80 @@
+/* A continuous process, with one consistent baseline for each phase. */
+.process-section.delivery-section{padding:80px 0 64px;background:#f7f6f2;border-block:1px solid #e4e5df}
+.process-section .process-heading{margin-bottom:48px;align-items:flex-end}
+.process-section .process-heading h2{font-size:clamp(32px,3.2vw,44px);line-height:1.3;color:#17384a}
+.process-section .eyebrow{color:#5a777e;font-size:12px;letter-spacing:.12em}
+.process-intro{margin:0 0 3px;font-size:16px;line-height:1.9;color:#65767b;max-width:360px}
+.process-roadmap{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:0;padding:0;isolation:isolate}
+.process-phase{min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.process-node{display:flex;align-items:center;width:100%;position:relative;margin-bottom:24px}
+.process-node::after{content:"";position:absolute;left:88px;right:-32px;top:35px;height:1px;background:#cbd5d0;z-index:-1}
+.process-phase:last-child .process-node::after{display:none}
+.process-symbol{width:72px;height:72px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--phase-color) 28%,transparent);border-radius:50%;background:var(--phase-tint);color:var(--phase-color);flex:none}
+.process-symbol svg{width:34px;height:34px;overflow:visible}
+.process-index{display:none;margin-left:auto;padding:0 8px 0 12px;background:#f7f6f2;font-size:27px;line-height:1;font-weight:400;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#a0afad}
+.process-kicker{font:500 10px/1.5 AXSans,sans-serif;letter-spacing:.12em;color:var(--phase-color);margin:0 0 8px}
+.process-section .process-phase h3{color:#193a4a;font-size:25px;line-height:1.4;letter-spacing:-.04em;margin:0 0 17px}
+.process-section .process-promise{font-size:16px;line-height:1.7;font-weight:500;color:#375761;margin:0 0 10px;letter-spacing:-.035em}
+.process-section .process-description{font-size:15px;line-height:1.9;color:#687b81;margin:0 0 24px;word-break:keep-all}
+.process-output{width:100%;display:flex;flex-direction:column;gap:5px;border-top:1px solid #d9dfd9;padding:15px 0 0;margin-top:auto}
+.process-output>span{font-size:10px;line-height:1.5;color:#83918d;letter-spacing:.04em}
+.process-output strong{font-size:14px;line-height:1.7;font-weight:500;color:var(--phase-color)}
+.process-management{display:flex;align-items:center;gap:28px;padding:20px 0 0;margin-top:36px;border-top:1px solid #d9dfd9}
+.process-management-label{display:flex;align-items:center;gap:9px;flex:none;font-size:13px;font-weight:500;color:#346757}
+.process-management-label svg{width:21px;height:21px}
+.process-management p{font-size:13px;line-height:1.8;color:#7a8986;margin:0}
+@media(max-width:1050px) and (min-width:701px){
+ .process-roadmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px}
+ .process-phase:nth-child(2) .process-node::after{display:none}
+ .process-phase .process-node::after{right:-44px}
+ .process-section .process-description{max-width:350px}
+}
+@media(max-width:700px){
+ .process-section.delivery-section{padding:56px 0 36px}
+ .process-section .process-heading{display:block;margin-bottom:36px}
+ .process-section .process-heading h2{font-size:32px;line-height:1.35}
+ .process-section .eyebrow{font-size:11px;margin-bottom:12px}
+ .process-intro{font-size:14px;line-height:1.85;margin-top:18px;max-width:320px}
+ .process-intro br{display:none}
+ .process-roadmap{display:block}
+ .process-phase{display:block;padding:0 0 30px 82px;min-height:232px}
+ .process-phase:not(:last-child)::before{content:"";position:absolute;left:28px;top:67px;bottom:8px;width:1px;background:#cbd5d0}
+ .process-node{position:absolute;left:0;top:0;width:58px;margin:0}
+ .process-symbol{width:58px;height:58px}
+ .process-symbol svg{width:29px;height:29px}
+ .process-node::after,.process-index{display:none}
+ .process-kicker{font-size:10px;margin:0 0 5px}
+ .process-section .process-phase h3{font-size:23px;margin-bottom:12px}
+ .process-section .process-promise{font-size:15px;line-height:1.6;margin-bottom:8px}
+ .process-section .process-description{font-size:14px;line-height:1.85;margin-bottom:16px}
+ .process-output{padding-top:11px;gap:3px}
+ .process-output>span{font-size:10px}
+ .process-output strong{font-size:13px}
+ .process-management{display:block;margin-top:0;padding-top:20px}
+ .process-management-label{font-size:12px}
+ .process-management p{font-size:12px;line-height:1.9;margin:9px 0 0 30px}
+}
+
+/* The guide and the executable sample are separate surfaces. */
+.native-dialog{background:#e7ecef;border-color:#becbd0}
+.native-dialog .demo-dialog-layout{display:grid;gap:22px;padding:22px;max-height:none}
+.native-dialog .demo-intro{position:sticky;top:-1px;z-index:6;background:#fff;border:1px solid #d2dcdf;border-radius:8px;box-shadow:0 3px 12px #1b3a4810}
+.native-dialog .demo-dialog-header{position:static;background:transparent;border:0;padding:17px 20px 9px;gap:20px}
+.native-dialog .demo-dialog-header>div{flex-wrap:wrap;gap:9px 16px}
+.native-dialog .demo-dialog-header>div>span{background:#edf3f0;color:#58766c;border-radius:3px;font-size:10px;letter-spacing:.08em;padding:4px 8px}
+.native-dialog .demo-dialog-header h2{font-size:18px}
+.native-dialog #demo-dialog-note{background:transparent;font-size:12px;line-height:1.8;color:#79878a;padding:0 20px 17px;margin:0}
+.native-dialog .dialog-workspace{overflow:clip;padding:0;border:1px solid #bdcbd0;border-radius:8px;background:#fff;box-shadow:0 5px 20px #17344010}
+.native-dialog #implemented-sample{overflow:clip}
+@media(max-width:760px){
+ .native-dialog .demo-dialog-layout{padding:12px;gap:16px}
+ .native-dialog .demo-intro{border-radius:6px;position:sticky}
+ .native-dialog .demo-dialog-header{padding:12px 12px 8px;align-items:flex-start;gap:9px}
+ .native-dialog .demo-dialog-header>div{display:flex;gap:7px}
+ .native-dialog .demo-dialog-header h2{font-size:15px}
+ .native-dialog .demo-dialog-header>div>span{font-size:8px;letter-spacing:.03em;padding:3px 5px;white-space:normal}
+ .native-dialog #demo-dialog-note{font-size:10px;padding:0 12px 12px;line-height:1.8}
+ .native-dialog .demo-dialog-close{width:36px;height:36px;flex:none}
+ .native-dialog .dialog-workspace{border-radius:6px}
+}
+@media print{.process-section.delivery-section{background:#fff;padding:30px 0}.process-phase{break-inside:avoid}}
