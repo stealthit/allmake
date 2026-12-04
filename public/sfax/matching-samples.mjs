@@ -38,7 +38,7 @@ export function visibleOrders(state) {
 export function scenarioResults(state) {
   // A deterministic UI illustration, not a physical simulation.
   const delta=(state.temp-180)*1.32+(state.feed-60)*.04+(state.speed-5)*.8;
-  return {average:184.2+delta,maximum:209.8+delta,residence:42+(60-state.feed)*.1+(5-state.speed)*.8,outlet:162.4+(state.temp-180)*1.1};
+  return {average:184.2+delta,maximum:209.8+(state.temp-180)*1.34+(state.feed-60)*.04+(state.speed-5)*.8,residence:42+(state.temp-180)*.7+(60-state.feed)*.1+(5-state.speed)*.8,outlet:162.4+(state.temp-180)*1.1};
 }
 export function applySampleAction(state,action,value) {
   const s=structuredClone(state);
@@ -75,6 +75,7 @@ function safetyPanel(s) {
 function groupPanel(s) {
   const doc=documents.find(x=>x[0]===s.document);
   if(s.region==='inbox')return select('document','Approval Inbox',documents.map(x=>[x[0],x[1]]),s.document)+table(['Request','Amount','Status'],documents.map(x=>[x[1],number(x[2]),s.approvals[x[0]]]));
+  if(s.region==='invoice'&&s.document!=='invoice')return table(['항목','값'],[['Request',doc[1]],['Amount',number(doc[2])],['Status',s.approvals[s.document]]]);
   if(s.region==='invoice')return '<p>'+esc(doc[1])+'</p>'+table(['항목','값'],[['Req. No.','AP-2025-0147'],['Invoice No.','INV-2501-0487'],['Issue Date','2025-01-22'],['Description','Manufacturing Parts (Batch A)'],['Total Amount',number(doc[2])],['Status',s.approvals[s.document]]]);
   if(s.region==='approval')return '<p>'+esc(doc[1])+'</p><div class="sample-steps"><span>Request</span><span>Review</span><span>'+esc(s.approvals[s.document])+'</span></div>'+button('approve','Approve · 샘플 승인')+button('return','Return · 샘플 반려');
   return table(['Date & Time','Action','Note'],[['2025-01-22 09:14','Requested','Approval request submitted'],['2025-01-22 09:18','Reviewed','Document and evidence checked'],['2025-01-22 09:30',s.approvals[s.document],s.activity?'샘플 조작 반영':'Awaiting approval']]);

@@ -43,6 +43,7 @@ test('approval and vision confirmation update only the selected sample record',(
  assert.equal(confirmed.confirmed,true);assert.match(confirmed.activity,/L250117-0034 · OK/);
 });
 test('twin starts from the pictured scenario and changes its comparison deterministically',()=>{
- const twin=createSampleState('twin');assert.ok(Math.abs(scenarioResults(twin).average-177.6)<1e-9);
+ const twin=createSampleState('twin');const result=scenarioResults(twin);
+ for(const [key,value] of Object.entries({average:177.6,maximum:203.1,residence:38.5,outlet:156.9}))assert.ok(Math.abs(result[key]-value)<1e-9,key);
  twin.temp=190;assert.ok(scenarioResults(twin).average>184.2);assert.deepEqual(scenarioResults(twin),scenarioResults(twin));
 });
