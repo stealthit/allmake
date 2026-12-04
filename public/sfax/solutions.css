@@ -28,13 +28,14 @@ html.demo-is-open{overflow:hidden}
 .hero .hero-caption{font-size:12px;color:#536b77}
 .button{border-radius:6px;min-height:48px}
 .solution-catalog .section-heading{margin-bottom:28px}
-/* Six equal category controls with a clear current-section state. */
+/* Equal category controls; the box appears only on pointer hover. */
 .solution-index{position:relative;inset:auto;width:auto;margin:0;box-shadow:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:6px;background:#f0f4f5;border:0;border-radius:12px}
 .solution-index a{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:64px;padding:10px 12px;font-size:14px;font-weight:500;line-height:1.5;color:#526b74;border:1px solid transparent;border-radius:8px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .solution-index a svg{display:block;width:23px;height:23px;flex:none;color:#64828c}
-.solution-index a:hover{background:#e6edef;color:#234d60;text-decoration:none}
-.solution-index a[aria-current=location]{background:#fff;border-color:#afcdbf;color:#28674e;box-shadow:0 2px 5px #244c3b0a}
-.solution-index a[aria-current=location] svg{color:#35775e}
+@media(hover:hover){
+ .solution-index a:hover{background:#fff;border-color:#afcdbf;color:#28674e;box-shadow:0 2px 5px #244c3b0a;text-decoration:none}
+ .solution-index a:hover svg{color:#35775e}
+}
 .solution-index a:focus-visible{outline:2px solid #26768b;outline-offset:2px}
 .solution-scope-note{font-size:13px;line-height:1.8;color:#5a717c;margin:16px 0 0}
 .solution-list{display:grid;gap:0}
@@ -67,11 +68,8 @@ html.demo-is-open{overflow:hidden}
 .solution-preview img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;transition:transform .24s ease}
 .preview-play{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:#215f77;box-shadow:0 3px 14px #12344726}
 .preview-play svg{width:22px;height:22px}
-.solution-preview-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 4px;font-size:14px;font-weight:500;line-height:1.7;color:#315f72}
-.solution-preview-caption>svg{width:22px;height:22px;flex:none;transition:transform .18s ease}
 .solution-preview:hover img{transform:scale(1.025)}
-.solution-preview:hover .solution-preview-caption>svg{transform:translateX(4px)}
-.solution-preview:hover .solution-preview-image{border-color:#6b9bab}
+.solution-preview:hover .solution-preview:hover .solution-preview-image{border-color:#6b9bab}
 .solution-preview:focus-visible{outline:3px solid #3185d5;outline-offset:6px}
 .ecosystem-section{background:var(--sf-paper);border-block:1px solid #e1e9e9}
 .ecosystem-section .section-heading{margin-bottom:32px}
@@ -167,7 +165,7 @@ html.demo-is-open{overflow:hidden}
  .solution-index a{font-size:13px;min-height:44px}.solution-scope-note{font-size:12px}
  .solution-card{grid-template-columns:1fr;gap:26px;padding:34px 0}.solution-copy h3{font-size:26px}
  .solution-headline{font-size:17px}.solution-problem{font-size:16px}.solution-feature summary{font-size:15px}
- .solution-preview-caption{font-size:13px}.solution-flow{margin-top:16px}.solution-category{margin-bottom:12px}
+ .solution-flow{margin-top:16px}.solution-category{margin-bottom:12px}
  .management-map{grid-template-columns:1fr}.management-connector{height:32px;width:1px;background:#9eb5bd;justify-self:center}
  .management-connector svg{display:none}.ecosystem-hub{padding:26px}.ecosystem-hub strong{font-size:24px}
  .ecosystem-partners article{padding:20px 22px}.ecosystem-partners h3{font-size:18px}
@@ -185,9 +183,8 @@ html.demo-is-open{overflow:hidden}
  .solution-dialog .demo-explainer{padding:20px 16px}.manufacturing-switch button{font-size:14px;padding-inline:10px}
 }
 @media(prefers-reduced-motion:reduce){
- .solution-preview img,.solution-preview-caption>svg,.solution-feature summary>span{transition:none}
- .solution-preview:hover img,.solution-preview:hover .solution-preview-caption>svg{transform:none}
-}
+ .solution-preview img,.solution-feature summary>span{transition:none}
+ .solution-preview:hover img,.solution-preview:hover }
 
 @media(max-width:1100px) and (min-width:761px){.solution-index a{flex-direction:column;gap:7px;font-size:13px;min-height:78px;padding:10px 6px}}
 @media(max-width:760px){.solution-index{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px}.solution-index a{flex-direction:column;gap:7px;min-height:78px;padding:9px 4px;font-size:12px}.solution-index a svg{width:23px;height:23px}}
