@@ -58,22 +58,22 @@
 /* The guide and the executable sample are separate surfaces. */
 .native-dialog{background:#e7ecef;border-color:#becbd0}
 .native-dialog .demo-dialog-layout{display:grid;gap:22px;padding:22px;max-height:none}
-.native-dialog .demo-intro{position:sticky;top:-1px;z-index:6;background:#fff;border:1px solid #d2dcdf;border-radius:8px;box-shadow:0 3px 12px #1b3a4810}
-.native-dialog .demo-dialog-header{position:static;background:transparent;border:0;padding:17px 20px 9px;gap:20px}
+.native-dialog .demo-intro{position:sticky;top:-1px;z-index:6;background:#e7ecef;border:0;border-radius:0;box-shadow:none}
+.native-dialog .demo-dialog-header{position:static;background:transparent;border:0;padding:0 0 10px;gap:20px}
 .native-dialog .demo-dialog-header>div{flex-wrap:wrap;gap:9px 16px}
 .native-dialog .demo-dialog-header>div>span{background:#edf3f0;color:#47695c;border-radius:3px;font-size:10px;letter-spacing:.08em;padding:4px 8px}
 .native-dialog .demo-dialog-header h2{font-size:18px}
-.native-dialog #demo-dialog-note{background:transparent;font-size:12px;line-height:1.8;color:#5b6f72;padding:0 20px 17px;margin:0}
+.native-dialog #demo-dialog-note{background:transparent;font-size:12px;line-height:1.8;color:#5b6f72;padding:0;margin:0}
 .native-dialog .dialog-workspace{overflow:clip;padding:0;border:1px solid #bdcbd0;border-radius:8px;background:#fff;box-shadow:0 5px 20px #17344010}
 .native-dialog #implemented-sample{overflow:clip}
 @media(max-width:760px){
  .native-dialog .demo-dialog-layout{padding:12px;gap:16px}
- .native-dialog .demo-intro{border-radius:6px;position:sticky}
- .native-dialog .demo-dialog-header{padding:12px 12px 8px;align-items:flex-start;gap:9px}
+ .native-dialog .demo-intro{border-radius:0;position:sticky}
+ .native-dialog .demo-dialog-header{padding:0 0 8px;align-items:flex-start;gap:9px}
  .native-dialog .demo-dialog-header>div{display:flex;gap:7px}
  .native-dialog .demo-dialog-header h2{font-size:15px}
  .native-dialog .demo-dialog-header>div>span{font-size:8px;letter-spacing:.03em;padding:3px 5px;white-space:normal}
- .native-dialog #demo-dialog-note{font-size:11px;padding:0 12px 12px;line-height:1.8}
+ .native-dialog #demo-dialog-note{font-size:11px;padding:0;line-height:1.8}
  .native-dialog .demo-dialog-close{width:36px;height:36px;flex:none}
  .native-dialog .dialog-workspace{border-radius:6px}
 }
