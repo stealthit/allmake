@@ -1,27 +1,75 @@
 import {createSolutionDialog} from './solution-dialog.mjs?v=20261204';
 import {createImplementedSamples,sampleDefinitions} from './implemented-samples.mjs?v=20261204-native';
+import {experienceHash,experienceKey,activeSection} from './navigation.mjs?v=20261204';
 const $=selector=>document.querySelector(selector);
 const sampleApp=createImplementedSamples($('#implemented-sample'));
+let selectedExperience='production',renderedExperience=null,returnHash='#solutions',navigationFrame=0;
+const navExperience=$('.nav-demo');
+const headerSections=['solutions','project-management','contact'];
 const solutionDialog=createSolutionDialog({
  dialog:$('#solution-dialog'),
  validKeys:Object.keys(sampleDefinitions),
- render:(key,focus)=>{$('#demo-dialog-title').textContent=sampleDefinitions[key].title;sampleApp.mount(key,focus);},
+ render:(key,focus)=>{selectedExperience=key;renderedExperience=key;$('#demo-dialog-title').textContent=sampleDefinitions[key].title;sampleApp.mount(key,focus);},
  setPageLock:locked=>document.documentElement.classList.toggle('demo-is-open',locked),
- onClose:()=>sampleApp.dispose(),
+ onClose:()=>{
+  sampleApp.dispose();renderedExperience=null;
+  if(experienceKey(location.hash,selectedExperience)){
+   if(history.state?.sfaxExperience)history.back();
+   else{history.replaceState(null,'',location.pathname+location.search+(returnHash||'#solutions'));const target=document.getElementById((returnHash||'#solutions').slice(1));target?.scrollIntoView({behavior:'instant',block:'start'});}
+  }
+  scheduleNavigation();
+ },
 });
 function closeMenu(){
  $('#navigation').classList.remove('open');
  $('.menu-toggle').setAttribute('aria-expanded','false');
  $('.menu-toggle').setAttribute('aria-label','메뉴 열기');
 }
+function defaultDemoInvoker(){return matchMedia('(max-width:760px)').matches?$('.menu-toggle'):navExperience;}
+function syncNavigation(){
+ navigationFrame=0;
+ const offset=$('.site-header').getBoundingClientRect().height+24;
+ let active=activeSection(headerSections.map(id=>({id,top:document.getElementById(id).getBoundingClientRect().top})),offset);
+ if($('#solution-dialog').open)active='experience';
+ else{
+  const catalogue=$('#solutions').getBoundingClientRect();
+  if(catalogue.top<=offset&&catalogue.bottom>offset){
+   const cards=[...document.querySelectorAll('.solution-card')];
+   const current=cards.filter(el=>el.getBoundingClientRect().top<=offset).at(-1)||cards[0];
+   selectedExperience=current.querySelector('[data-open-demo]').dataset.openDemo;
+  }
+ }
+ navExperience.href=experienceHash(selectedExperience);
+ document.querySelectorAll('#navigation [data-nav-section]').forEach(link=>{
+  if(link.dataset.navSection===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+ });
+}
+function scheduleNavigation(){if(!navigationFrame)navigationFrame=requestAnimationFrame(syncNavigation);}
+function openExperience(key,trigger){
+ if(!sampleDefinitions[key])return;
+ if(!$('#solution-dialog').open)returnHash=experienceKey(location.hash,selectedExperience)?'#solutions':location.hash;
+ const route={sfaxExperience:true,returnHash};
+ if($('#solution-dialog').open)history.replaceState(route,'',experienceHash(key));
+ else history.pushState(route,'',experienceHash(key));
+ solutionDialog.open(key,trigger);closeMenu();syncNavigation();
+}
+function syncLocation(){
+ if(location.hash==='#expertise')history.replaceState(history.state,'','#project-management');
+ const key=experienceKey(location.hash,selectedExperience);
+ if(key){
+  returnHash=history.state?.returnHash??'#solutions';
+  if(!$('#solution-dialog').open||renderedExperience!==key)solutionDialog.open(key,defaultDemoInvoker());
+ }else if($('#solution-dialog').open)solutionDialog.close();
+ syncNavigation();
+}
 document.addEventListener('click',event=>{
- if(event.target.closest('[data-close-demo]'))solutionDialog.close();
- const trigger=event.target.closest('[data-open-demo]');
+ if(event.target.closest('[data-close-demo]')){solutionDialog.close();return;}
+ const trigger=event.target.closest('[data-open-demo],.site-header .nav-demo');
  if(trigger){
   event.preventDefault();
-  const returnTo=trigger.closest('#navigation')&&$('.menu-toggle').getAttribute('aria-expanded')==='true'?$('.menu-toggle'):trigger;
-  solutionDialog.open(trigger.dataset.openDemo,returnTo);
-  closeMenu();
+  const key=trigger.dataset.openDemo||experienceKey(trigger.getAttribute('href')||'',selectedExperience)||selectedExperience;
+  const returnTo=trigger.closest('#navigation')&&matchMedia('(max-width:760px)').matches?$('.menu-toggle'):trigger;
+  openExperience(key,returnTo);
  }
 });
 $('.menu-toggle').addEventListener('click',()=>{
@@ -31,6 +79,14 @@ $('.menu-toggle').addEventListener('click',()=>{
  $('#navigation').classList.toggle('open',open);
 });
 document.querySelectorAll('.site-header a').forEach(link=>link.addEventListener('click',closeMenu));
+function setHeaderOffset(){document.documentElement.style.setProperty('--sf-header-offset',Math.ceil($('.site-header').getBoundingClientRect().height+16)+'px');scheduleNavigation();}
+new ResizeObserver(setHeaderOffset).observe($('.site-header'));
+window.addEventListener('scroll',scheduleNavigation,{passive:true});
+window.addEventListener('resize',setHeaderOffset);
+window.addEventListener('popstate',syncLocation);
+window.addEventListener('hashchange',syncLocation);
+setHeaderOffset();syncLocation();
+document.fonts.ready.then(scheduleNavigation);
 
 const inquiryForm=$('#project-inquiry-form');
 const inquiryFields=[...inquiryForm.querySelectorAll('input,textarea')];
@@ -57,7 +113,3 @@ inquiryForm.addEventListener('submit',e=>{
  window.location.href=inquiryForm.action;
 });
 updateInquiryDraft();
-
-const defaultDemoInvoker=()=>matchMedia('(max-width:760px)').matches?$('.menu-toggle'):$('.nav-demo');
-if(location.hash==='#experience')solutionDialog.open('production',defaultDemoInvoker());
-window.addEventListener('hashchange',()=>{if(location.hash==='#experience')solutionDialog.open('production',defaultDemoInvoker());});
