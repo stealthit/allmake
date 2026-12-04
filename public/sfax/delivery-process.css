@@ -1,60 +1,30 @@
-/* A continuous process, with one consistent baseline for each phase. */
-.process-section.delivery-section{padding:80px 0 64px;background:#f7f6f2;border-block:0}
-.process-section .process-heading{margin-bottom:48px;align-items:flex-end}
-.process-section .process-heading h2{font-size:clamp(32px,3.2vw,44px);line-height:1.3;color:#17384a}
-.process-section .eyebrow{color:#5a777e;font-size:12px;letter-spacing:.12em}
-.process-intro{margin:0 0 3px;font-size:16px;line-height:1.9;color:#65767b;max-width:360px}
-.process-roadmap{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:0;padding:0;isolation:isolate}
-.process-phase{min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start}
-.process-node{display:flex;align-items:center;width:100%;position:relative;margin-bottom:20px}
-.process-node::after{content:none}
-.process-phase:last-child .process-node::after{display:none}
-.process-symbol{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:var(--phase-color);flex:none}
-.process-symbol svg{width:34px;height:34px;overflow:visible}
-.process-index{display:none;margin-left:auto;padding:0 8px 0 12px;background:#f7f6f2;font-size:27px;line-height:1;font-weight:400;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#a0afad}
-.process-kicker{font:500 11px/1.5 AXSans,sans-serif;letter-spacing:.12em;color:var(--phase-color);margin:0 0 8px}
-.process-section .process-phase h3{color:#193a4a;font-size:25px;line-height:1.4;letter-spacing:-.04em;margin:0 0 17px}
-.process-section .process-promise{font-size:16px;line-height:1.7;font-weight:500;color:#375761;margin:0 0 10px;letter-spacing:-.035em}
-.process-section .process-description{font-size:15px;line-height:1.9;color:#596f76;margin:0 0 24px;word-break:keep-all}
-.process-output{width:100%;display:flex;flex-direction:column;gap:5px;border:0;padding:0;margin-top:auto}
-.process-output>span{font-size:10px;line-height:1.5;color:#5c7067;letter-spacing:.04em}
-.process-output strong{font-size:14px;line-height:1.7;font-weight:500;color:var(--phase-color)}
-.process-management{display:flex;align-items:center;gap:28px;padding:20px 0 0;margin-top:36px;border:0}
-.process-management-label{display:flex;align-items:center;gap:9px;flex:none;font-size:13px;font-weight:500;color:#346757}
-.process-management-label svg{width:21px;height:21px}
-.process-management p{font-size:13px;line-height:1.8;color:#62746e;margin:0}
-@media(max-width:1050px) and (min-width:701px){
- .process-roadmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px}
- .process-phase:nth-child(2) .process-node::after{display:none}
- .process-phase .process-node::after{right:-44px}
- .process-section .process-description{max-width:350px}
-}
+/* Four stages, one concise description per stage. */
+.process-section.delivery-section{padding:64px 0 68px;background:#f3f6f8;border:0}
+.process-section .process-heading{margin-bottom:38px}
+.process-section .process-heading h2{font-size:clamp(30px,3vw,40px);line-height:1.35;color:#17384a}
+.process-section .eyebrow{color:#477183;font-size:14px;letter-spacing:.1em}
+.process-roadmap{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0;padding:0}
+.process-phase{min-width:0;position:relative}
+.process-node{position:absolute;left:0;top:0}
+.process-node::after,.process-phase::before{content:none}
+.process-symbol{width:36px;height:36px;display:grid;place-items:center;background:transparent;border:0;color:var(--phase-color)}
+.process-symbol svg{width:32px;height:32px;overflow:visible}
+.process-kicker{font:500 13px/36px AXSans,sans-serif;letter-spacing:.08em;color:var(--phase-color);margin:0 0 16px;padding-left:48px}
+.process-section .process-phase h3{font-size:24px;line-height:1.5;letter-spacing:-.035em;color:#193a4a;margin:0 0 10px}
+.process-section .process-description{font-size:16px;line-height:1.8;color:#526b74;margin:0;word-break:keep-all}
+.process-section .process-phase:nth-child(3) .process-kicker{color:#8c6324}
+@media(max-width:1050px) and (min-width:701px){.process-roadmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 44px}}
 @media(max-width:700px){
- .process-section.delivery-section{padding:56px 0 36px}
- .process-section .process-heading{display:block;margin-bottom:36px}
- .process-section .process-heading h2{font-size:32px;line-height:1.35}
- .process-section .eyebrow{font-size:11px;margin-bottom:12px}
- .process-intro{font-size:14px;line-height:1.85;margin-top:18px;max-width:320px}
- .process-intro br{display:none}
- .process-roadmap{display:block}
- .process-phase{display:block;padding:0 0 32px 62px;min-height:0}
- .process-phase:not(:last-child)::before{content:none}
- .process-node{position:absolute;left:0;top:0;width:40px;margin:0}
- .process-symbol{width:40px;height:40px}
- .process-symbol svg{width:29px;height:29px}
- .process-node::after,.process-index{display:none}
- .process-kicker{font-size:10px;margin:0 0 5px}
- .process-section .process-phase h3{font-size:23px;margin-bottom:12px}
- .process-section .process-promise{font-size:15px;line-height:1.6;margin-bottom:8px}
- .process-section .process-description{font-size:14px;line-height:1.85;margin-bottom:16px}
- .process-output{padding-top:0;gap:3px}
- .process-output>span{font-size:10px}
- .process-output strong{font-size:13px}
- .process-management{display:block;margin-top:0;padding-top:20px}
- .process-management-label{font-size:12px}
- .process-management p{font-size:12px;line-height:1.9;margin:9px 0 0 30px}
+ .process-section.delivery-section{padding:48px 0}
+ .process-section .process-heading{margin-bottom:30px}
+ .process-section .process-heading h2{font-size:30px}
+ .process-roadmap{grid-template-columns:1fr;gap:28px}
+ .process-phase{padding-left:52px}
+ .process-node{left:0;right:auto;top:30px}
+ .process-kicker{margin:0 0 6px;padding-left:0;line-height:1.5}
+ .process-section .process-phase h3{font-size:23px;margin-bottom:6px}
+ .process-symbol svg{width:30px;height:30px}
 }
-
 /* The guide and the executable sample are separate surfaces. */
 .native-dialog{background:#e7ecef;border-color:#becbd0}
 .native-dialog .demo-dialog-layout{display:grid;gap:22px;padding:22px;max-height:none}
@@ -77,6 +47,5 @@
  .native-dialog .demo-dialog-close{width:36px;height:36px;flex:none}
  .native-dialog .dialog-workspace{border-radius:6px}
 }
-@media print{.process-section.delivery-section{background:#fff;padding:30px 0}.process-phase{break-inside:avoid}}
 
-.process-section .process-phase:nth-child(3) .process-kicker,.process-section .process-phase:nth-child(3) .process-output strong{color:#8c6324}
+@media print{.process-section.delivery-section{background:#fff;padding:30px 0}.process-phase{break-inside:avoid}}
