@@ -67,26 +67,37 @@ document.fonts.ready.then(setHeaderOffset);
 
 const inquiryForm=$('#project-inquiry-form');
 const inquiryFields=[...inquiryForm.querySelectorAll('input,textarea')];
-function updateInquiryDraft(){
- const value=id=>$(id).value.trim();
- const company=value('#inquiry-company'),name=value('#inquiry-name'),email=value('#inquiry-email'),phone=value('#inquiry-phone'),message=value('#inquiry-message');
- const industry=value('#inquiry-industry'),system=value('#inquiry-system');
- const needs=[...inquiryForm.querySelectorAll('input[name="inquiry-needs"]:checked')].map(field=>field.value);
- const body=['[SMART FACTORY AX 프로젝트 상담 요청]','','회사명: '+company,'담당자: '+name,'이메일: '+email,'연락처: '+(phone||'미입력'),'','제조현장과 관심 과제','업종: '+(industry||'상담 후 결정'),'현재 시스템: '+(system||'상담 후 확인'),'관심 과제: '+(needs.join(', ')||'상담 후 결정'),'','상담 내용',message,'','STEALTH INTERACTIVE · 제조 솔루션 상담'].join('\n');
- inquiryForm.action='mailto:min@stealthinteractive.co.kr,bryan@ctr-it.com?subject='+encodeURIComponent('[SMART FACTORY AX] '+(company||'프로젝트')+' 상담 요청')+'&body='+encodeURIComponent(body);
-}
+let inquiryBusy=false;
 inquiryForm.addEventListener('input',e=>{
  if(e.target.matches('input,textarea,select'))e.target.setCustomValidity('');
- $('#inquiry-status').textContent='';
- updateInquiryDraft();
+ if(!inquiryBusy){$('#inquiry-status').textContent='';delete $('#inquiry-status').dataset.state;}
 });
-inquiryForm.addEventListener('change',updateInquiryDraft);
-inquiryForm.addEventListener('submit',e=>{
+inquiryForm.addEventListener('submit',async e=>{
  e.preventDefault();
+ if(inquiryBusy)return;
  inquiryFields.forEach(field=>field.setCustomValidity(field.required&&!field.value.trim()?'내용을 입력해 주세요.':''));
  if(!inquiryForm.reportValidity())return;
- updateInquiryDraft();
- $('#inquiry-status').textContent='메일 앱에서 수신처와 입력 내용을 확인한 뒤 발송해 주세요.';
- window.location.href=inquiryForm.action;
+ const values=Object.fromEntries(new FormData(inquiryForm));
+ values.needs=[...inquiryForm.querySelectorAll('input[name="inquiry-needs"]:checked')].map(field=>field.value);
+ delete values['inquiry-needs'];
+ const controls=[...inquiryForm.querySelectorAll('input,select,textarea,button')];
+ const button=inquiryForm.querySelector('button[type="submit"]'),status=$('#inquiry-status');
+ inquiryBusy=true;
+ controls.forEach(control=>control.disabled=true);
+ inquiryForm.setAttribute('aria-busy','true');
+ button.textContent='전송 중…';status.textContent='상담 요청을 전송하고 있습니다.';status.dataset.state='pending';
+ try{
+  const response=await fetch(inquiryForm.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});
+  const result=await response.json();
+  if(!response.ok||result.success!==true)throw new Error(result.message||'메일 전송에 실패했습니다. 다시 시도해 주세요.');
+  status.textContent=result.message;status.dataset.state='success';
+  inquiryForm.reset();
+ }catch(error){
+  status.textContent=error.message||'연결이 원활하지 않습니다. 입력 내용은 유지됩니다. 잠시 후 다시 시도해 주세요.';status.dataset.state='error';
+ }finally{
+  controls.forEach(control=>control.disabled=false);
+  inquiryForm.removeAttribute('aria-busy');
+  button.textContent='상담 요청 보내기';inquiryBusy=false;
+  status.scrollIntoView({block:'nearest',behavior:'smooth'});
+ }
 });
-updateInquiryDraft();
