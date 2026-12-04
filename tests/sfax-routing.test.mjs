@@ -20,7 +20,7 @@ test('SFAX opens without a locale redirect at both entry spellings', async () =>
     assert.match(html, /SMART FACTORY AX/);
     assert.match(html, /src="\/sfax\/app\.js/);
     assert.match(html, /href="\/sfax\/concept\.css/);
-    assert.match(html, /href="\/sfax\/assets\/제조AX_솔루션_소개자료\.pdf" download/);
+    assert.match(html, /href="\/sfax\/assets\/제조AX_솔루션_소개자료\.pdf(?:\?v=[^"\s]+)?" download/);
   }
 });
 
@@ -52,7 +52,7 @@ test('styles, fonts, dynamic 3D modules and supplied images resolve under SFAX',
   }
 });
 
-test('downloaded brochures exactly match the reviewed 16-page export', async () => {
+test('downloaded brochures exactly match the reviewed four-page export', async () => {
   const expected = createHash('sha256').update(await readFile(new URL('../public/sfax/assets/제조AX_솔루션_소개자료.pdf', import.meta.url))).digest('hex');
   for (const name of ['제조AX_솔루션_소개자료.pdf', '제조AX_공동제안_소개자료.pdf', '스텔스인터렉티브_스마트팩토리_AX_솔루션.pdf']) {
     const response = await read('/sfax/assets/' + encodeURIComponent(name));
@@ -60,6 +60,7 @@ test('downloaded brochures exactly match the reviewed 16-page export', async () 
     assert.match(response.headers.get('content-type'), /application\/pdf/);
     const bytes = Buffer.from(await response.arrayBuffer());
     assert.equal(createHash('sha256').update(bytes).digest('hex'), expected);
+    assert.equal((bytes.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 4);
   }
 });
 

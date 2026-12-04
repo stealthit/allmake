@@ -64,3 +64,5 @@ html{scroll-padding-top:var(--sf-header-offset,100px)}
  .footer .stealth-brand-sub{font-size:9px!important}
  .footer-bottom{flex-direction:column;gap:6px;padding-top:18px}
 }
+
+.inquiry-footer{justify-content:flex-end}
