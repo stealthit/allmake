@@ -191,7 +191,7 @@ for i,t in enumerate(['MES · WMS','Big Data Platform','안전환경','그룹웨
 txt(52,492,'STEALTH INTERACTIVE · 스마트팩토리 AX 솔루션 소개',11,False,MUTED)
 c.showPage()
 # One page for project management; twelve pages for concrete solution examples.
-header('PROJECT MANAGEMENT','스텔스가 총괄하고, 전문 파트너가 실행합니다.','고객 소통과 프로젝트 관리는 스텔스인터렉티브가 맡습니다.')
+header('PROJECT MANAGEMENT','스텔스인터렉티브가 총괄하고, 전문 파트너가 실행합니다.','고객 소통과 프로젝트 관리는 스텔스인터렉티브가 맡습니다.')
 rect(190,183,580,113,'#EDF5F1','#B9D5C8',9)
 txt(220,202,'프로젝트 총괄 · 고객 소통 창구',12,True,'#326B53')
 txt(220,231,'스텔스인터렉티브',25,True)
@@ -237,6 +237,71 @@ EXAMPLES={
   'useTitle':'가상 조건 비교에서, 현장 데이터와 디지털트윈까지',
   'result':'기준안과 변경안을 가상 공간에서 비교한 뒤 실제 생산·품질 데이터로 적용 범위를 확인합니다.'},
 }
+# Concrete, reproducible operations in the local demonstration screens.
+WORKED_EXAMPLES={
+ 'mes-wms':{
+  'useTitle':'작업지시와 재고 이동을 같은 기준으로 확인합니다.',
+  'scenario':'적용 예시 · 부품 제조공장의 작업지시 완료와 원자재 10 PAL 공정 투입을 확인합니다.',
+  'steps':[
+   ('작업지시를 선택','WO-100428 / AX-100의 계획 1,000개, 실적 820개와 진행 상태를 조회합니다.'),
+   ('실적과 이동을 기록','작업지시를 완료 처리하고, 창고에서 WH-01의 원자재 10 PAL을 WH-02로 이동합니다.'),
+   ('잔량과 LOT 이력을 확인','원자재·재공·완제품의 합계 2,846 PAL과 선택한 LOT의 공정 경로를 확인합니다.')],
+  'headers':['재고 위치','이동 전','이동 후'],
+  'rows':[['WH-01 원자재','1,120 PAL','1,110 PAL'],['WH-02 재공','726 PAL','736 PAL'],['WH-03 완제품','1,000 PAL','1,000 PAL']],
+  'result':'실적과 재고 위치를 함께 확인하고, 이동 전후 총수량이 같은지 검토합니다.'},
+ 'big-data':{
+  'useTitle':'PLC·MES·센서 데이터를 수집하고 분석합니다.',
+  'scenario':'적용 예시 · 수집 작업을 실행해 Hadoop/HDFS 적재 상태와 공정 변수 추이를 확인합니다.',
+  'steps':[
+   ('수집 원천과 작업을 선택','PLC·MES·센서 원천을 조회하고 Stream·Batch·ETL 작업을 구분해 확인합니다.'),
+   ('Hadoop/HDFS 적재 흐름 확인','Run sample pipeline으로 예시 수집을 실행하고 Kafka·HDFS·Spark SQL 흐름을 살펴봅니다.'),
+   ('기간별 추이와 품질을 비교','Analytics에서 기간을 바꿔 온도·압력·RPM 추이를 비교하고 누락·중복 등 데이터 품질을 확인합니다.')],
+  'headers':['데이터 원천','예시 레코드','수집 방식'],
+  'rows':[['PLC','42.7 M','Stream'],['MES','8.1 M','Batch'],['Sensors','361.9 M','Stream']],
+  'result':'데이터 수집 상태에서 공정 분석으로 이어지는 화면을 확인합니다.'},
+ 'safety':{
+  'useTitle':'미완료 점검을 찾아 현장의 조치를 기록합니다.',
+  'scenario':'적용 예시 · 창고 점검 항목을 찾아 완료 처리하고 위험요소·환경 측정 기록을 함께 확인합니다.',
+  'steps':[
+   ('사업장·점검 상태로 조회','Inspections에서 Warehouse를 선택하고 완료·대기·미착수 항목을 구분합니다.'),
+   ('현장 확인과 조치 반영','Fire protection check를 완료로 바꾸고 Risk Issues에서 위험요소별 조치도 확인합니다.'),
+   ('환경과 미완료 항목 확인','완료 건수의 변화를 확인하고 Environment에서 대기·수질 등 환경 측정 예시를 조회합니다.')],
+  'headers':['점검 항목','구역','상태 예시'],
+  'rows':[['소방 점검','Warehouse','Completed'],['폐기물 추적','Warehouse','Not Started'],['환기 점검','Machining','Pending']],
+  'result':'사업장별 미완료 업무와 점검·조치 상태를 같은 체계로 확인합니다.'},
+ 'groupware':{
+  'useTitle':'전자증빙을 확인하고 결재 결과를 남깁니다.',
+  'scenario':'적용 예시 · 1,250,000원 전자증빙을 검토하고 보완·반려·승인 처리와 결재 이력을 확인합니다.',
+  'steps':[
+   ('요청 문서와 증빙을 선택','Electronic Invoice Approval을 선택해 금액·요청 부서·현재 상태와 첨부 증빙을 확인합니다.'),
+   ('검토 결과를 처리','Request info로 보완을 요청하거나 Return·Approve로 해당 문서의 처리 상태를 바꿉니다.'),
+   ('결재 상태와 문서 이력 조회','Approval Path와 History를 확인하고 Documents에서 유형·상태별 문서를 다시 조회합니다.')],
+  'headers':['문서','처리 전','처리 예시'],
+  'rows':[['전자증빙 1,250,000원','Pending','Approved'],['지출 요청 340,000원','Pending','별도 검토'],['자재 구매 4,500,000원','In Review','별도 검토']],
+  'result':'선택한 문서의 증빙·처리 상태·결재 이력을 함께 확인합니다.'},
+ 'vision-ai':{
+  'useTitle':'물류 라벨과 제품 불량 후보를 검토합니다.',
+  'scenario':'적용 예시 · 금속판 스크래치와 제품 라벨 검출 결과를 보고 작업자의 판정·재검 의견을 남깁니다.',
+  'steps':[
+   ('검사 샘플을 선택','샘플 1~10을 전환하며 정상 이미지와 스크래치 후보, 제품 라벨 영역을 확인합니다.'),
+   ('제품 불량 후보를 판정','Human Confirmation에서 NG·OK·Recheck를 선택하고 검토 의견을 입력해 판정을 기록합니다.'),
+   ('물류·LOT 이력과 함께 확인','Inspection History에서 판정 이력을 보고 LOT Traceability·Warehouse로 물류 연결 흐름을 확인합니다.')],
+  'headers':['검토 대상','검출 예시','후속 확인'],
+  'rows':[['표면 Scratch','0.98','작업자 재검'],['Product Label','0.99','LOT 대조'],['Sample #1','NG 후보','판정·의견 저장']],
+  'result':'AI 검출 후보와 작업자의 최종 확인을 구분해 이력으로 남깁니다.'},
+ 'digital-twin':{
+  'useTitle':'가상 조건을 바꾸고 결과를 나란히 비교합니다.',
+  'scenario':'적용 예시 · 3D 설비를 탐색하고 시나리오·투입 조건을 바꾸며 비교 화면의 변화를 확인합니다.',
+  'steps':[
+   ('3D 설비와 공정 구간 탐색','Feed System·Mixing Tank·Process Chamber 등을 선택하고 모델·분포·공정 보기를 전환합니다.'),
+   ('조건과 시나리오 변경','Scenario A·B를 선택하거나 투입량·온도·속도·압력·냉각 조건 슬라이더를 조정합니다.'),
+   ('비교 결과와 데이터 연결 범위 확인','평균·최고 온도와 체류시간 변화를 비교합니다. 실제 디지털트윈은 MES·QMS·센서 연결을 검토합니다.')],
+  'headers':['단순 계산 예시','Scenario A','Scenario B'],
+  'rows':[['평균 온도','184.2 °C','177.6 °C'],['최고 온도','209.8 °C','203.1 °C'],['체류 시간','42.0 sec','38.5 sec']],
+  'result':'가상 조건 비교용 계산 예시이며, 실제 해석·공정 성능을 나타내지 않습니다.'},
+}
+for key,worked in WORKED_EXAMPLES.items():EXAMPLES[key].update(worked)
+
 for s in SOLUTIONS:
  example=EXAMPLES[s['id']]
  header(s['category'],s['title'],s['headline'])
@@ -251,19 +316,19 @@ for s in SOLUTIONS:
  txt(400,479,'솔루션 화면 예시 · 가상 데이터',10.5,False,MUTED)
  c.linkURL(SITE+'#experience/'+s['id'],(400,H-468,908,H-182),relative=0)
  footer(3)
- header(s['category']+' | 적용 예시',example['useTitle'],s['scenario'])
+ header(s['category']+' | 적용 예시',example['useTitle'],example['scenario'])
  for j,step in enumerate(s['flow']):
   x=52+j*216
   rect(x,181,208,43,'#F3F6F8',r=5)
   txt(x+14,195,step,13,True,s['accent'])
- txt(52,249,'사용자가 하는 일',14.5,True,INK)
- for j,(title,bodytext) in enumerate(s['steps']):
+ txt(52,249,'체험 화면으로 확인하는 업무',14.5,True,INK)
+ for j,(title,bodytext) in enumerate(example['steps']):
   y=280+j*65
   txt(52,y,title,13.5,True,INK)
   para(52,y+23,bodytext,408,12.5,leading=18)
- txt(505,249,'업무 데이터 예시',14.5,True,INK)
- solution_table(s,x=505,y=270,w=403)
- txt(505,430,'적용 후 확인하는 변화',12.5,True,s['accent'])
+ txt(505,249,'샘플 데이터 · 확인 결과',14.5,True,INK)
+ solution_table({**s,'uiHeaders':example['headers'],'uiRows':example['rows']},x=505,y=270,w=403)
+ txt(505,430,'운영에서 확인할 점',12.5,True,s['accent'])
  para(505,453,example['result'],403,12,leading=18)
  footer(4)
 # A concise contact page completes the solution catalogue.

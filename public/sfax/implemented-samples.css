@@ -11,3 +11,41 @@
 .native-app button.native-primary:hover{background:var(--native-accent);color:#fff}
 .native-dialog .demo-dialog-header>div{display:flex;align-items:center;gap:14px}.native-dialog .demo-dialog-header h2{margin:0;line-height:1.4}.native-dialog .demo-dialog-header>div>span{margin:0;white-space:nowrap}
 @media(max-width:760px){.native-dialog .demo-dialog-header>div{display:grid;gap:3px}.native-dialog .demo-dialog-header>div>span{font-size:9px}}
+
+/* Keep tool groups together and leave space around standalone panel actions. */
+.native-panel-head>h4{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.native-panel-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%;margin-left:auto}
+.native-panel-tools .native-field{min-width:0;max-width:100%;flex-wrap:wrap}
+.native-panel-tools .native-search{min-width:100px;max-width:100%}
+.native-panel-body{padding:18px}
+.native-settings{display:grid;gap:16px;align-content:start}
+.native-settings .native-check{padding:0;line-height:1.7;align-items:flex-start}
+.native-settings .native-check input{flex:none;margin-top:3px}
+.native-settings-note{font-size:12px!important;line-height:1.8!important;color:#637882!important;overflow-wrap:anywhere}
+.native-form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.native-form-actions button{min-height:36px;padding:8px 14px}
+.native-actions{flex-wrap:wrap}
+.native-app-header>div:first-child{min-width:0;flex-wrap:wrap}
+.native-app-header h3{overflow-wrap:anywhere}
+.native-head-tools{flex:none;flex-wrap:wrap;justify-content:flex-end}
+.native-verdict{flex-wrap:wrap;row-gap:12px}
+@media(max-width:760px){
+ .native-panel-body{padding:16px}
+ .native-panel-tools{gap:7px;flex:1 1 100%;justify-content:flex-start}
+ .native-panel-tools .native-field{flex:1 1 120px}
+ .native-panel-tools .native-field select{flex:1;min-width:0}
+ .native-panel-tools .native-search{flex:1 1 140px;width:auto}
+ .native-app-header{align-items:flex-start}
+ .native-app-header>div:first-child{flex:1}
+ .native-head-tools{max-width:72px}
+ .native-actions{gap:8px}
+ .native-actions button{flex:1 1 auto}
+}
+
+.native-metrics.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.native-coils svg{max-width:100%}
+
+/* Nested safety metrics need their own readable column, rather than three narrow cells. */
+.native-columns.safety .native-panel .native-metrics{grid-template-columns:1fr}
+@media(max-width:760px){.native-groupware .native-panel .native-metric>strong{font-size:18px}}
+@media(max-width:420px){.native-metric>strong,.native-panel .native-metric>strong{font-size:18px}}
