@@ -1,10 +1,12 @@
 'use strict';
+import {createSolutionDialog} from './solution-dialog.mjs?v=20261204';
 const $=s=>document.querySelector(s);
+const demoDialog=$('#solution-dialog');
 const tabs=[...document.querySelectorAll('[data-demo]')];
 const stages={
 production:{name:'MES 생산·설비 통합 현황',desc:'PLC 데이터 수집 · 공정 이력 · 현장 모니터링',nav:['라인 현황','설비 이력','공정 추이','알람 관리'],integrations:'PLC · 센서 · Data Lake · HMI · 기존 MES / ERP'},
 warehouse:{name:'WMS 물류·재고 위치 관리',desc:'영상·OCR 이벤트를 재고 위치와 작업 이력으로 연결',nav:['재고 맵','입고 이력','이동 추적','출하 지시'],integrations:'CCTV · PTZ / OCR · 크레인 · 지게차 · WMS / MES'},
-quality:{name:'품질·검사 통합 화면',desc:'이미지·검사 데이터·LOT 이력을 함께 확인하는 제안 예시',nav:['검사 현황','판정 검토','LOT 이력','품질 분석'],integrations:'검사 카메라 · 측정기 · QMS · MES · LOT 이력'},
+quality:{name:'Vision AI 물류·불량 검출',desc:'라벨·표면 검사 샘플과 LOT 이력을 확인하는 체험용 예시',nav:['검사 현황','판정 검토','LOT 이력','품질 분석'],integrations:'검사 카메라 · 측정기 · QMS · MES · LOT 이력'},
 safety:{name:'안전환경·점검 관리',desc:'점검·환경 기록과 개선조치 이력을 함께 확인',nav:['현장 점검','개선 조치','교육 이력','사업장 현황'],integrations:'모바일 점검 · 사진 기록 · 교육 · SHE · 현장 알림'},
 twin:{name:'공정 조건 비교 워크스페이스',desc:'조건을 바꾸며 가상 결과를 비교하는 화면 예시',nav:['조건 비교','공정 모델','품질 분석','해석 이력'],integrations:'3D 설비 형상 · CFD · FNO 대리모델 · MES / QMS'}
 };
@@ -51,7 +53,7 @@ function renderRacks(){
  if(warehouseScene)warehouseScene.render(host,warehouseItems,selectedRack,filter);
  else{
   warehouseScenePromise ||= import('./warehouse-scene.js?v=20261203');
-  warehouseScenePromise.then(scene=>{warehouseScene=scene;if(activeDemo==='warehouse'&&host.isConnected)scene.render(host,warehouseItems,selectedRack,($('#lot-search')?.value||'').trim().toUpperCase());}).catch(()=>{if(host.isConnected)host.querySelector('.scene-fallback').textContent='3D 보기를 불러오지 못했습니다. 위치 목록에서 재고를 확인하세요.';});
+  warehouseScenePromise.then(scene=>{warehouseScene=scene;if(activeDemo==='warehouse'&&host.isConnected&&demoDialog.open)scene.render(host,warehouseItems,selectedRack,($('#lot-search')?.value||'').trim().toUpperCase());}).catch(()=>{if(host.isConnected)host.querySelector('.scene-fallback').textContent='3D 보기를 불러오지 못했습니다. 위치 목록에서 재고를 확인하세요.';});
  }
 }
 document.addEventListener('warehouse-select',e=>{if(activeDemo==='warehouse'){selectedRack=e.detail;renderRacks();}});
@@ -100,6 +102,7 @@ function renderDemo(key,focus=false){
  warehouseScene?.dispose();
  activeDemo=key;
  const tabKey=key==='warehouse'?'production':key;
+ $('#demo-dialog-title').textContent=stages[key].name+' · 체험용 예시';
  $('#demo-stage').dataset.view=key;
  $('.demo-shell').dataset.view=key;
  $('#demo-stage').dataset.state=key==='production'?productionMode:'normal';
@@ -112,7 +115,15 @@ function renderDemo(key,focus=false){
  if(key==='twin')updateTwin();
  if(focus)$('#tab-'+tabKey).focus();
 }
+const solutionDialog=createSolutionDialog({
+ dialog:demoDialog,
+ validKeys:Object.keys(renderers),
+ render:renderDemo,
+ setPageLock:locked=>document.documentElement.classList.toggle('demo-is-open',locked),
+ onClose:()=>warehouseScene?.dispose(),
+});
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-close-demo]'))solutionDialog.close();
  const workspace=e.target.closest('[data-workspace]');if(workspace){const key=workspace.dataset.workspace;renderDemo(key);$('[data-workspace="'+key+'"]').focus({preventScroll:true});}
  const scope=e.target.closest('[data-data-scope]');if(scope){dataScope=scope.dataset.dataScope;renderDemo('bigdata');$('[data-data-scope="'+dataScope+'"]').focus({preventScroll:true});}
  const group=e.target.closest('[data-groupware]');if(group){groupMode=group.dataset.groupware;groupReviewed=false;renderDemo('groupware');$('[data-groupware="'+groupMode+'"]').focus({preventScroll:true});}
@@ -120,9 +131,9 @@ document.addEventListener('click',e=>{
 
  const sceneControl=e.target.closest('[data-scene-control]');if(sceneControl)warehouseScene?.control(sceneControl.dataset.sceneControl);
  const tab=e.target.closest('[data-demo]');if(tab)renderDemo(tab.dataset.demo);
- const jump=e.target.closest('[data-open-demo]');if(jump){renderDemo(jump.dataset.openDemo);$('#experience').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
- const prod=e.target.closest('[data-production]');if(prod){productionMode=prod.dataset.production;renderDemo('production');}
- const qual=e.target.closest('[data-quality]');if(qual){qualityMode=qual.dataset.quality;renderDemo('quality');}
+ const jump=e.target.closest('[data-open-demo]');if(jump){e.preventDefault();const returnTo=jump.closest('#navigation')&&$('.menu-toggle').getAttribute('aria-expanded')==='true'?$('.menu-toggle'):jump;solutionDialog.open(jump.dataset.openDemo,returnTo);$('#navigation').classList.remove('open');$('.menu-toggle').setAttribute('aria-expanded','false');$('.menu-toggle').setAttribute('aria-label','메뉴 열기');}
+ const prod=e.target.closest('[data-production]');if(prod){productionMode=prod.dataset.production;renderDemo('production');$('[data-production="'+productionMode+'"]').focus({preventScroll:true});}
+ const qual=e.target.closest('[data-quality]');if(qual){qualityMode=qual.dataset.quality;renderDemo('quality');$('[data-quality="'+qualityMode+'"]').focus({preventScroll:true});}
  const rack=e.target.closest('[data-rack]');if(rack){selectedRack=rack.dataset.rack;renderRacks();}
  if(e.target.closest('#arrival-demo')){
   const target=warehouseItems.find(x=>!x.lot);
@@ -181,3 +192,6 @@ inquiryForm.addEventListener('submit',e=>{
 updateInquiryDraft();
 
 renderDemo('production');
+const defaultDemoInvoker=()=>matchMedia('(max-width:760px)').matches?$('.menu-toggle'):$('.nav-demo');
+if(location.hash==='#experience')solutionDialog.open('production',defaultDemoInvoker());
+window.addEventListener('hashchange',()=>{if(location.hash==='#experience')solutionDialog.open('production',defaultDemoInvoker());});
