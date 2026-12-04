@@ -1,13 +1,13 @@
 import {createSolutionDialog} from './solution-dialog.mjs?v=20261204';
-import {createMatchingSamples,sampleDefinitions} from './matching-samples.mjs?v=20261204-matching';
+import {createImplementedSamples,sampleDefinitions} from './implemented-samples.mjs?v=20261204-native';
 const $=selector=>document.querySelector(selector);
-const sampleApp=createMatchingSamples($('#matching-sample'));
+const sampleApp=createImplementedSamples($('#implemented-sample'));
 const solutionDialog=createSolutionDialog({
  dialog:$('#solution-dialog'),
  validKeys:Object.keys(sampleDefinitions),
  render:(key,focus)=>{$('#demo-dialog-title').textContent=sampleDefinitions[key].title;sampleApp.mount(key,focus);},
  setPageLock:locked=>document.documentElement.classList.toggle('demo-is-open',locked),
- onClose:()=>{},
+ onClose:()=>sampleApp.dispose(),
 });
 function closeMenu(){
  $('#navigation').classList.remove('open');
