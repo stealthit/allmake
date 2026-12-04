@@ -52,7 +52,7 @@ export function scenarioResults(s){
 }
 export function reduce(s,action,value){
  const n=structuredClone(s);
- if(action==='nav'&&sampleDefinitions[s.key].nav.includes(value))n.tab=value;
+ if(action==='nav'&&sampleDefinitions[s.key].nav.includes(value)){n.tab=value;if(s.key==='production'&&['Operations','Production'].includes(value)){n.orderSearch='';n.orderFilter='All Status';}}
  if(action==='line-toggle'){n.running=!n.running;n.notice=n.running?'L05 Packing resumed · 5 / 5 lines running':'L05 Packing · Changeover';}
  if(action==='order-complete'){const r=n.orders.find(x=>x.id===value);if(r){r.done=r.plan;r.status='Completed';n.notice=r.id+' · Completed';}}
  if(action==='stock-move'){

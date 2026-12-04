@@ -18,6 +18,7 @@ test('work-order completion, status filter and search refer to the same table re
  const s=createState('production');assert.equal(filteredOrders(s).length,5);
  const next=reduce(s,'order-complete','WO-100428');next.orderFilter='Completed';assert.equal(filteredOrders(next).length,2);assert.equal(s.orders[0].done,820);
  next.orderSearch='AX-100';assert.deepEqual(filteredOrders(next).map(r=>r.id),['WO-100428']);
+ const overview=reduce(next,'nav','Operations');assert.equal(filteredOrders(overview).length,5);assert.equal(overview.orderSearch,'');
 });
 test('safety checklist filtering and completion are reversible and bounded',()=>{
  const s=createState('safety'),next=reduce(s,'task-toggle',0);assert.equal(filteredTasks(next).filter(r=>r.status==='Completed').length,1);assert.deepEqual(s.checked,[]);
