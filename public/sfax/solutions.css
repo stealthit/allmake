@@ -3,7 +3,6 @@
 .stealth-brand .logo-frame{--logo-h:25px;margin:0}
 .stealth-brand-sub{font:10px/1.4 AXsans,Arial,sans-serif;letter-spacing:2.1px;color:#375c72}
 .hero .hero-section-title{font-size:28px}
-.hero .hero-pdf-link{color:#245f7b;font-size:15px;line-height:1.6;border-bottom:1px solid #5c8396;padding:5px 0;text-decoration:none}
 .ecosystem-section{background:#f0f5f7;border-block:1px solid #d9e5e9}
 .ecosystem-section .section-heading{margin-bottom:30px}
 .ecosystem-hub{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:27px 30px;background:#14364b;color:#fff;border-radius:12px}
@@ -32,13 +31,12 @@
 .solution-features span{font-size:16px;line-height:1.8;color:#536a79;display:block}
 .solution-flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
 .solution-flow span{font-size:13px;line-height:1.6;color:#3e6173;background:#f0f5f7;border-radius:5px;padding:6px 10px}
-.solution-demo-link{border:0;background:none;color:var(--solution-accent);font-size:15px;font-weight:650;line-height:1.7;border-bottom:1px solid currentColor;margin-top:20px;padding:0 0 3px}
 .solution-visuals{min-width:0;display:grid;align-content:start;gap:22px;padding-top:6px}
 .solution-visuals figure{margin:0;min-width:0}
 .solution-visuals img{display:block;width:100%;object-fit:contain;background:#f5f7f8;border:1px solid #d9e3e7;border-radius:8px}
 .solution-reference{order:0}
 .solution-reference img{height:145px;padding:9px}
-.solution-mockup{order:1;width:85%;justify-self:end}
+.solution-mockup{width:100%}
 .solution-mockup img{height:auto;aspect-ratio:16/9}
 .solution-visuals figcaption{font-size:12px;line-height:1.8;color:#536d7d;margin-top:9px}
 .solution-mockup figcaption span{display:block;font-size:12px;font-weight:650;color:#71521f;margin-bottom:2px}
@@ -59,5 +57,5 @@
 .demo-stage .approval-steps{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
 .approval-steps span{background:#f2eff9;border:1px solid #ddd6ec;color:#5b4e7f;border-radius:6px;font-size:13px;padding:7px 9px}
 @media(max-width:1100px){.solution-card{gap:26px;padding:29px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.solution-copy h3{font-size:24px}.ecosystem-hub{flex-direction:column;align-items:flex-start;gap:10px}.solution-visuals{gap:20px}.solution-mockup{width:100%}}
-@media(max-width:760px){.stealth-brand .logo-frame{--logo-h:22px}.stealth-brand-sub{font-size:8px;letter-spacing:1.5px}.hero .hero-section-title{font-size:22px;line-height:1.4}.solution-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.solution-index a{font-size:14px;padding:12px 10px}.solution-card{grid-template-columns:1fr;padding:23px 20px;gap:23px;border-radius:12px}.solution-copy h3{font-size:24px}.solution-headline{font-size:17px}.solution-visuals{grid-template-columns:1fr 1fr;align-items:start;gap:13px}.solution-reference,.solution-mockup{width:100%;order:0}.solution-reference img{height:auto;aspect-ratio:16/9;padding:5px}.solution-visuals figcaption,.solution-mockup figcaption span{font-size:12px}.ecosystem-partners{grid-template-columns:1fr;gap:11px}.ecosystem-partners article{padding:21px}.ecosystem-hub{padding:23px 21px}.ecosystem-hub strong{font-size:21px}.ecosystem-hub span{font-size:15px}.manufacturing-switch button{padding:9px 11px;font-size:14px}.demo-stage .data-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-table{font-size:13px}.demo-table th,.demo-table td{padding:10px 8px}.solution-scope-note{font-size:14px}.footer .stealth-brand .logo-frame{--logo-h:24px}}
+@media(max-width:760px){.stealth-brand .logo-frame{--logo-h:22px}.stealth-brand-sub{font-size:8px;letter-spacing:1.5px}.hero .hero-section-title{font-size:22px;line-height:1.4}.solution-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.solution-index a{font-size:14px;padding:12px 10px}.solution-card{grid-template-columns:1fr;padding:23px 20px;gap:23px;border-radius:12px}.solution-copy h3{font-size:24px}.solution-headline{font-size:17px}.solution-visuals{grid-template-columns:1fr;align-items:start;gap:13px}.solution-reference,.solution-mockup{width:100%;order:0}.solution-reference img{height:auto;aspect-ratio:16/9;padding:5px}.solution-visuals figcaption,.solution-mockup figcaption span{font-size:12px}.ecosystem-partners{grid-template-columns:1fr;gap:11px}.ecosystem-partners article{padding:21px}.ecosystem-hub{padding:23px 21px}.ecosystem-hub strong{font-size:21px}.ecosystem-hub span{font-size:15px}.manufacturing-switch button{padding:9px 11px;font-size:14px}.demo-stage .data-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-table{font-size:13px}.demo-table th,.demo-table td{padding:10px 8px}.solution-scope-note{font-size:14px}.footer .stealth-brand .logo-frame{--logo-h:24px}}
 
