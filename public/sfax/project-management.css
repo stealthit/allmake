@@ -42,26 +42,26 @@ html{scroll-padding-top:var(--sf-header-offset,100px)}
 
 /* A compact brand signature and a footer with shared alignment. */
 .site-header .stealth-brand,.footer .stealth-brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.site-header .stealth-brand .stealth-brand-sub,.footer .stealth-brand .stealth-brand-sub{display:block;border:0;padding:0;margin:0;font-family:AXSans,sans-serif;font-size:12px;font-weight:400;line-height:1.4;letter-spacing:.07em;color:#526b74}
-.site-header .stealth-brand .stealth-brand-sub{padding-left:43px}
+.site-header .stealth-brand .stealth-brand-sub,.footer .stealth-brand .stealth-brand-sub{display:block;border:0;padding:0;margin:0;font-family:AXSans,sans-serif;font-size:9px;font-weight:500;line-height:1.4;letter-spacing:.04em;color:#526b74}
+.site-header .stealth-brand .stealth-brand-sub{padding-left:34px}
 .footer.wrap{display:block;padding-block:36px 24px;border-top:1px solid #dbe5ea}
 .footer-main{display:grid;grid-template-columns:220px 1fr auto;align-items:center;gap:40px;padding-bottom:28px}
 .footer .footer-brand{margin:0;letter-spacing:0}
 .footer .logo-frame{--logo-h:24px;margin:0}
-.footer .stealth-brand-sub{padding-left:43px!important}
+.footer .stealth-brand-sub{padding-left:34px!important}
 .footer .footer-description{margin:0;text-align:left;font-size:15px;line-height:1.8;color:#526b74}
 .footer .brochure-download{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:0;padding:0;border:0;font-size:15px;line-height:1.6;color:#256481;text-decoration:none}
 .footer .brochure-download>span{font-size:12px;color:#60777d}
 .footer .brochure-download:hover{text-decoration:underline;text-underline-offset:4px}
 .footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:19px;border-top:1px solid #e2e9ed;font-size:12px;line-height:1.7;color:#60777d}
 @media(max-width:760px){
- .site-header .stealth-brand .stealth-brand-sub{font-size:10px;padding-left:35px;letter-spacing:.04em}
+ .site-header .stealth-brand .stealth-brand-sub{font-size:9px;padding-left:33px;letter-spacing:.04em}
  .site-header .stealth-brand{gap:4px}
  .footer.wrap{padding-block:28px 22px}
  .footer-main{grid-template-columns:1fr;gap:20px;padding-bottom:24px}
  .footer .footer-description{font-size:14px}
  .footer .footer-description br{display:none}
  .footer .logo-frame{--logo-h:23px}
- .footer .stealth-brand-sub{font-size:11px!important}
+ .footer .stealth-brand-sub{font-size:9px!important}
  .footer-bottom{flex-direction:column;gap:6px;padding-top:18px}
 }

@@ -1,6 +1,6 @@
 import {createSolutionDialog} from './solution-dialog.mjs?v=20261204';
 import {createImplementedSamples,sampleDefinitions} from './implemented-samples.mjs?v=20261204-native';
-import {experienceHash,experienceKey} from './navigation.mjs?v=20261204';
+import {experienceHash,experienceKey,activeSection} from './navigation.mjs?v=20261204';
 const $=selector=>document.querySelector(selector);
 const sampleApp=createImplementedSamples($('#implemented-sample'));
 let selectedExperience='production',renderedExperience=null,returnHash='#solutions';
@@ -42,7 +42,22 @@ document.addEventListener('click',event=>{
   openExperience(trigger.dataset.openDemo,trigger);
  }
 });
-function setHeaderOffset(){document.documentElement.style.setProperty('--sf-header-offset',Math.ceil($('.site-header').getBoundingClientRect().height+16)+'px');}
+const solutionLinks=[...document.querySelectorAll('.solution-index a')];
+const solutionCards=[...document.querySelectorAll('.solution-card')];
+let solutionNavFrame=0;
+function syncSolutionIndex(){
+ solutionNavFrame=0;
+ const offset=$('.site-header').getBoundingClientRect().height+24;
+ const active=activeSection(solutionCards.map(card=>({id:card.id,top:card.getBoundingClientRect().top})),offset)||solutionCards[0].id;
+ solutionLinks.forEach(link=>{
+  if(link.hash==='#'+active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+ });
+}
+function scheduleSolutionIndex(){if(!solutionNavFrame)solutionNavFrame=requestAnimationFrame(syncSolutionIndex);}
+window.addEventListener('scroll',scheduleSolutionIndex,{passive:true});
+window.addEventListener('hashchange',scheduleSolutionIndex);
+scheduleSolutionIndex();
+function setHeaderOffset(){document.documentElement.style.setProperty('--sf-header-offset',Math.ceil($('.site-header').getBoundingClientRect().height+16)+'px');scheduleSolutionIndex();}
 new ResizeObserver(setHeaderOffset).observe($('.site-header'));
 window.addEventListener('resize',setHeaderOffset);
 window.addEventListener('popstate',syncLocation);

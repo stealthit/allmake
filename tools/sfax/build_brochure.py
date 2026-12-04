@@ -66,9 +66,13 @@ def symbol(x,y,size=32):
  c.saveState();clip=c.beginPath();clip.rect(x,H-y-size,size,size);c.clipPath(clip,stroke=0,fill=0)
  image(file,x+(size-bw*scale)/2-left*scale,y+(size-bh*scale)/2-top*scale,iw*scale,ih*scale)
  c.restoreState()
+def brand_signature(x,y,height=23):
+ logo('stealth',x,y,height)
+ scale=height/23
+ txt(x+34*scale,y+height+6*scale,'SMART FACTORY AX',9*scale,False,'#526B74')
 def brand(y=28,color=INK):
- logo('stealth',52,y,23)
- txt(674,y+8,'SMART FACTORY AX SOLUTIONS',10,True,MUTED)
+ brand_signature(52,y)
+ txt(674,y+8,'MANUFACTURING SOLUTIONS',10,True,MUTED)
 def image_fill(file,x,y,w,h,r=16):
  im=ImageReader(str(file));iw,ih=im.getSize();scale=max(w/iw,h/ih)
  c.saveState();clip=c.beginPath();clip.roundRect(x,H-y-h,w,h,r);c.clipPath(clip,stroke=0,fill=0)
@@ -281,7 +285,7 @@ c.linkURL(SITE,(797,H-439,891,H-342),relative=0)
 footer(15)
 # Thank you
 rect(0,0,W,H,BG)
-logo('stealth',W/2-125,120,46.4)
+brand_signature(W/2-125,120,46.4)
 title='감사합니다.'
 txt((W-pdfmetrics.stringWidth(title,'AXB',46))/2,232,title,46,True,NAVY)
 text='제조현장에 필요한 솔루션을 연결하겠습니다.'
