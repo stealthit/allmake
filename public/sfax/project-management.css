@@ -67,6 +67,9 @@ html{scroll-padding-top:var(--sf-header-offset,100px)}
 
 .inquiry-footer{justify-content:flex-end}
 
-.inquiry-status[data-state="success"]{color:#26734e}
-.inquiry-status[data-state="error"]{color:#b33e35}
+.contact-section .inquiry-form .inquiry-status[data-state="success"]{color:#26734e}
+.contact-section .inquiry-form .inquiry-status[data-state="error"]{color:#b33e35}
 .inquiry-form button:disabled{opacity:.65;cursor:wait}
+
+.contact-section .inquiry-form .inquiry-status{color:#345361;font-size:14px;line-height:1.7}
+.contact-section .inquiry-form .inquiry-status[data-state="pending"]{color:#246b90}
