@@ -120,31 +120,32 @@ footer(1)
 # 2. A single substantive company / collaboration page.
 header('PROJECT MANAGEMENT','스텔스인터렉티브가 총괄하고,\n전문 파트너가 함께 구현합니다.')
 para(M,196,'고객 요구사항을 실행 가능한 범위로 정리하고,\n현장 적용부터 시스템 연계·통합 검수까지 관리합니다.',CONTENT,11.5,leading=19)
-rect(M,258,CONTENT,106,PALE_GREEN,radius=8)
-txt(M+20,275,'프로젝트 총괄 · 고객 소통',9.5,True,GREEN)
-txt(M+20,299,'스텔스인터렉티브',21,True)
-txt(M+20,337,'기획에서 현장 적용·검수까지',10.5,color=GREEN)
-for j,t in enumerate(['요구사항과 구축 범위 정리','일정·품질 관리와 파트너 조율','서비스 연계 및 통합 검수']):
-    txt(M+289,283+j*25,t,10.4,color=INK)
+rect(M,252,CONTENT,75,PALE_GREEN,radius=8)
+txt(M+18,265,'프로젝트 총괄 · 고객 소통',9.5,True,GREEN)
+txt(M+18,287,'스텔스인터렉티브',20,True)
+para(M+284,270,'기획·일정·품질 관리\n파트너 조율·시스템 연계·검수',CONTENT-302,10.2,GREEN,18)
 partner_w=(CONTENT-18)/2
-for x,no,title,body,output in [(M,'01','제조업 파트너','공정·설비와 작업 흐름을 분석하고,\n현장 적용 조건과 운영 방식을 검증합니다.','공정 분석 · 현장 적용 · 검증'),(M+partner_w+18,'02','솔루션 회사','필요한 솔루션과 기술을 제공하고,\n기존 시스템·데이터와의 연계를 구현합니다.','솔루션 구성 · 기술 구현 · 연계')]:
-    rect(x,383,partner_w,139,PALE_BLUE,radius=6)
-    txt(x+16,399,no,10,True,ACCENT)
-    txt(x+40,396,title,16,True)
-    para(x+16,430,body,partner_w-32,10.7,leading=18)
-    txt(x+16,492,output,10.1,True,ACCENT)
-txt(M,553,'프로젝트에서 구체화하는 결과물',17,True)
-for i,(title,body) in enumerate([
-    ('구축 범위','필요한 기능, 사용자 화면과 기존 시스템의 연계 범위'),
-    ('검증 기준','샘플 데이터·현장 PoC의 확인 항목과 검수 기준'),
-    ('운영 방식','사용자 권한, 교육과 운영·개선 절차'),
-]):
-    y=587+i*45
-    line(M,y-8,W-M)
-    txt(M,y+1,title,11,True,ACCENT)
-    para(M+89,y+1,body,CONTENT-89,10.7,leading=16)
-txt(M,738,'진단 → 범위 설계 → 우선 검증 → 구축·운영',11.5,True)
-para(M,765,'참여 파트너와 수행 범위는 프로젝트에 맞춰 구성합니다.',CONTENT,9.5,MUTED)
+for x,title,body in [(M,'제조업 파트너','공정·설비와 작업 흐름 분석,\n현장 적용 조건과 운영 방식 검증'),(M+partner_w+18,'솔루션 회사','솔루션과 기술 제공·구현,\n기존 시스템·데이터와의 연계')]:
+    rect(x,343,partner_w,89,PALE_BLUE,radius=6)
+    txt(x+16,357,title,14,True)
+    para(x+16,384,body,partner_w-32,10.4,leading=16)
+txt(M,458,'스텔스인터렉티브가 맡는 구체적인 업무',17,True)
+responsibilities=[
+    ('요구사항·범위 정의','현장 문제와 기존 시스템을 확인하고,\n필수 기능·우선순위·구축 범위를 정합니다.','요구사항 · 우선순위 · 구축 범위'),
+    ('파트너 구성·역할 조율','파트너별 담당 업무와 책임을 정하고,\n협업 중 누락·중복되는 업무를 조율합니다.','역할 분담 · 협업 체계'),
+    ('일정·진행 관리','단계별 일정과 진행 상황을 공유하고,\n이슈·변경 요청의 영향과 대응을 정리합니다.','추진 일정 · 이슈 · 변경 내역'),
+    ('화면·데이터·시스템 연계','사용자 화면·업무 흐름을 설계하고,\n데이터·권한·기존 시스템 연계를 조율합니다.','화면 구성 · 업무 흐름 · 연계 기준'),
+    ('품질 확인·통합 검수','기능·연계 검증 기준을 정하고,\n통합 시험과 보완 사항의 조치를 확인합니다.','검증 항목 · 시험 결과 · 보완 목록'),
+    ('교육·운영 인계','사용자 교육과 운영 인계를 조율하고,\n문의·개선 요청의 담당 범위를 합의합니다.','운영 안내 · 교육 · 인계 항목'),
+]
+col_w=(CONTENT-22)/2
+for i,(title,detail,output) in enumerate(responsibilities):
+    x=M+(i%2)*(col_w+22);y=497+(i//2)*88
+    txt(x,y,f'{i+1:02d}',9.5,True,GREEN)
+    txt(x+23,y-2,title,11.7,True)
+    para(x,y+22,detail,col_w,10.3,MUTED,15)
+    txt(x,y+64,output,9.3,True,GREEN)
+para(M,773,'참여 파트너와 수행 범위는 프로젝트에 맞춰 구성합니다.',CONTENT,9.5,MUTED)
 footer(2)
 
 # 3. Six readable solution briefs: trigger, concrete function and resulting workflow.

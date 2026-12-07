@@ -73,3 +73,17 @@ html{scroll-padding-top:var(--sf-header-offset,100px)}
 
 .contact-section .inquiry-form .inquiry-status{color:#345361;font-size:14px;line-height:1.7}
 .contact-section .inquiry-form .inquiry-status[data-state="pending"]{color:#246b90}
+
+/* Detail the project lead's responsibilities without changing the role cards. */
+.pm-responsibilities{margin-top:40px;padding-top:32px;border-top:1px solid #dce6e6}
+.pm-detail-heading{margin-bottom:26px}
+.pm-detail-heading h3{font-size:24px;line-height:1.45;letter-spacing:-.035em;margin:0 0 10px;color:#173747}
+.pm-detail-heading>p{max-width:780px;margin:0;font-size:16px;line-height:1.8;color:#526b74}
+.pm-responsibility-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.pm-responsibility-grid>li{display:grid;grid-template-columns:25px minmax(0,1fr);gap:12px;align-items:start;min-width:0}
+.pm-detail-number{padding-top:3px;color:#326b53;font-size:13px;font-weight:600;line-height:1.8}
+.pm-responsibility-grid h4{font-size:18px;font-weight:600;line-height:1.6;margin:0 0 8px;color:#173747;letter-spacing:-.025em}
+.pm-responsibility-grid p{margin:0;font-size:16px;line-height:1.85;color:#526b74;word-break:keep-all}
+.pm-responsibility-grid .pm-detail-output{margin-top:10px;font-size:14px;line-height:1.75;color:#326b53}
+.pm-detail-output>span{display:block;margin-bottom:2px;color:#60777d;font-size:12px}
+@media(max-width:760px){.pm-responsibilities{margin-top:28px;padding-top:26px}.pm-detail-heading h3{font-size:22px}.pm-detail-heading>p{font-size:15px}.pm-responsibility-grid{grid-template-columns:1fr;gap:24px}.pm-responsibility-grid>li{grid-template-columns:23px minmax(0,1fr);gap:10px}}
