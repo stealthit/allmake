@@ -32,7 +32,7 @@ pdfmetrics.registerFont(TTFont('AXB', str(BASE / 'research/ax-bold.ttf')))
 c = canvas.Canvas(str(OUT), pagesize=A4)
 c.setTitle('STEALTH | SMART FACTORY AX · 제조 솔루션 소개 · 4쪽')
 c.setAuthor('STEALTH INTERACTIVE')
-c.setSubject('협업 방식과 6대 스마트팩토리 솔루션을 소개하는 4쪽 요약본')
+c.setSubject('스텔스인터렉티브의 수행 업무와 6대 스마트팩토리 솔루션을 소개하는 4쪽 요약본')
 text_boxes = []
 
 def rect(x, y, w, h, fill, border=None, radius=0):
@@ -109,7 +109,7 @@ rect(0,0,W,H,'#F3F6F8');brand()
 txt(M,113,'MANUFACTURING SOLUTIONS',10.5,True,ACCENT)
 txt(M,151,'제조의 문제를,',33,True)
 txt(M,198,'작동하는 솔루션으로.',33,True,ACCENT)
-para(M,265,'생산·물류 운영부터 데이터 분석, AI와 디지털트윈까지.\n스텔스인터렉티브가 현장에 필요한 솔루션을 구성하고 구축을 관리합니다.',CONTENT,11.8,leading=20)
+para(M,265,'생산·물류 운영부터 데이터 분석, AI와 디지털트윈까지.\n스텔스인터렉티브가 현장에 필요한 솔루션을 설계하고 구현·운영합니다.',CONTENT,11.8,leading=20)
 image(ASSETS/'factory.jpg',M,332,CONTENT,286,True)
 for i,(title,detail) in enumerate([('MES · WMS','생산·물류 운영'),('Big Data','제조 데이터 기반'),('안전환경','점검·개선조치'),('그룹웨어','결재·전자증빙'),('Vision AI','물류·불량 검출'),('Digital Twin','3D 시뮬레이션')]):
     x=M+(i%3)*174;y=651+(i//3)*65
@@ -117,35 +117,30 @@ for i,(title,detail) in enumerate([('MES · WMS','생산·물류 운영'),('Big 
     txt(x,y+22,detail,10.5,color=MUTED)
 footer(1)
 
-# 2. A single substantive company / collaboration page.
-header('PROJECT MANAGEMENT','스텔스인터렉티브가 총괄하고,\n전문 파트너가 함께 구현합니다.')
-para(M,196,'고객 요구사항을 실행 가능한 범위로 정리하고,\n현장 적용부터 시스템 연계·통합 검수까지 관리합니다.',CONTENT,11.5,leading=19)
-rect(M,252,CONTENT,75,PALE_GREEN,radius=8)
-txt(M+18,265,'프로젝트 총괄 · 고객 소통',9.5,True,GREEN)
-txt(M+18,287,'스텔스인터렉티브',20,True)
-para(M+284,270,'기획·일정·품질 관리\n파트너 조율·시스템 연계·검수',CONTENT-302,10.2,GREEN,18)
-partner_w=(CONTENT-18)/2
-for x,title,body in [(M,'제조업 파트너','공정·설비와 작업 흐름 분석,\n현장 적용 조건과 운영 방식 검증'),(M+partner_w+18,'솔루션 회사','솔루션과 기술 제공·구현,\n기존 시스템·데이터와의 연계')]:
-    rect(x,343,partner_w,89,PALE_BLUE,radius=6)
-    txt(x+16,357,title,14,True)
-    para(x+16,384,body,partner_w-32,10.4,leading=16)
-txt(M,458,'스텔스인터렉티브가 맡는 구체적인 업무',17,True)
+# 2. One company performs the complete project lifecycle.
+header('PROJECT MANAGEMENT','스텔스인터렉티브가 설계부터\n구축·운영까지 수행합니다.')
+para(M,196,'현장 요구사항을 실행 계획으로 정리하고, 솔루션 설계·구현부터\n시스템 연계·검수·사용자 교육·운영까지 이어갑니다.',CONTENT,11.5,leading=19)
+rect(M,252,CONTENT,91,PALE_GREEN,radius=8)
+txt(M+18,266,'프로젝트 전 과정 수행',9.5,True,GREEN)
+txt(M+18,289,'스텔스인터렉티브',20,True)
+para(M+278,266,'현장 분석·요구사항 정리\n솔루션 설계·개발·시스템 연계\n통합 검수·교육·운영 지원',CONTENT-296,10.2,GREEN,20)
+txt(M,374,'스텔스인터렉티브가 수행하는 구체적인 업무',17,True)
 responsibilities=[
     ('요구사항·범위 정의','현장 문제와 기존 시스템을 확인하고,\n필수 기능·우선순위·구축 범위를 정합니다.','요구사항 · 우선순위 · 구축 범위'),
-    ('파트너 구성·역할 조율','파트너별 담당 업무와 책임을 정하고,\n협업 중 누락·중복되는 업무를 조율합니다.','역할 분담 · 협업 체계'),
+    ('솔루션 설계·구현','작업 흐름에 맞춰 기능과 화면을 설계하고,\n구현 결과에 사용자 피드백을 반영합니다.','기능 설계 · 화면 구성 · 구현 결과'),
     ('일정·진행 관리','단계별 일정과 진행 상황을 공유하고,\n이슈·변경 요청의 영향과 대응을 정리합니다.','추진 일정 · 이슈 · 변경 내역'),
-    ('화면·데이터·시스템 연계','사용자 화면·업무 흐름을 설계하고,\n데이터·권한·기존 시스템 연계를 조율합니다.','화면 구성 · 업무 흐름 · 연계 기준'),
+    ('데이터·시스템 연계','데이터 구조·권한과 업무 흐름을 확인하고,\n기존 시스템 간 연계 기능을 구현합니다.','데이터 구조 · 권한 · 연계 기준'),
     ('품질 확인·통합 검수','기능·연계 검증 기준을 정하고,\n통합 시험과 보완 사항의 조치를 확인합니다.','검증 항목 · 시험 결과 · 보완 목록'),
-    ('교육·운영 인계','사용자 교육과 운영 인계를 조율하고,\n문의·개선 요청의 담당 범위를 합의합니다.','운영 안내 · 교육 · 인계 항목'),
+    ('교육·운영 지원','사용자 교육과 운영 인계를 진행하고,\n문의·개선 요청의 처리 범위를 정합니다.','운영 안내 · 교육 · 인계 항목'),
 ]
 col_w=(CONTENT-22)/2
 for i,(title,detail,output) in enumerate(responsibilities):
-    x=M+(i%2)*(col_w+22);y=497+(i//2)*88
+    x=M+(i%2)*(col_w+22);y=418+(i//2)*112
     txt(x,y,f'{i+1:02d}',9.5,True,GREEN)
-    txt(x+23,y-2,title,11.7,True)
-    para(x,y+22,detail,col_w,10.3,MUTED,15)
-    txt(x,y+64,output,9.3,True,GREEN)
-para(M,773,'참여 파트너와 수행 범위는 프로젝트에 맞춰 구성합니다.',CONTENT,9.5,MUTED)
+    txt(x+23,y-2,title,12,True)
+    para(x,y+25,detail,col_w,10.5,MUTED,17)
+    txt(x,y+72,output,9.3,True,GREEN)
+para(M,773,'구축 범위·일정·운영 조건은 현장 요구에 맞춰 협의합니다.',CONTENT,9.5,MUTED)
 footer(2)
 
 # 3. Six readable solution briefs: trigger, concrete function and resulting workflow.
@@ -153,7 +148,7 @@ header('MANUFACTURING SOLUTIONS','현장의 문제에서 출발하는 6대 솔�
 para(M,158,'각 화면을 클릭하면 해당 솔루션의 기능을 직접 확인할 수 있습니다.',CONTENT,10.7,MUTED,16)
 solutions=[
     ('mes-wms','MES · WMS','생산·물류 운영','#326B53','생산 실적과 재고가 따로 관리될 때','작업지시·실적·LOT 추적·재고·출하 관리','현장 실적에서 출하까지 한 흐름으로'),
-    ('big-data','Big Data Platform','제조 데이터 기반','#26768B','설비·시스템 데이터가 흩어져 있을 때','PLC·MES 수집, Hadoop/HDFS 저장·분석','수집·저장·분석을 하나의 기반으로'),
+    ('big-data','Big Data Platform','제조 데이터 기반','#26768B','설비·시스템 데이터가 흩어져 있을 때','ERP·MES·품질 이력, Hadoop/HDFS 분석','수집·저장·분석을 하나의 기반으로'),
     ('safety','안전환경 솔루션','점검·개선조치','#A4772D','점검 후 개선조치의 진행이 보이지 않을 때','모바일 점검·위험 등록·담당 배정·조치 확인','점검부터 개선까지 이력으로 관리'),
     ('groupware','그룹웨어·전자증빙','결재·업무 연계','#5F6393','증빙과 결재 결과를 반복 입력할 때','구매·품의·증빙·승인과 ERP 업무 연계','현장 요청에서 회계 처리까지 연결'),
     ('vision-ai','Vision AI','물류·불량 Detection','#6E5B91','물류 이동·외관 검사를 수기로 남길 때','객체·라벨 OCR, 불량 후보 검출·작업자 확인','영상의 인식 결과를 물류·품질 기록으로'),
@@ -166,7 +161,7 @@ for i,(key,title,category,color,problem,function,result) in enumerate(solutions)
     rect(x,y,3,ch,color)
     txt(x+13,y+10,title,13,True)
     txt(x+13,y+29,category,9.3,color=color)
-    image(BASE/'research/solution_images_20261204'/f'{key}.jpg',x+13,y+48,cw-26,82)
+    image((ASSETS/'solution-examples/big-data-native.jpg') if key=='big-data' else BASE/'research/solution_images_20261204'/f'{key}.jpg',x+13,y+48,cw-26,82)
     para(x+13,y+137,problem,cw-26,9.3,MUTED,13)
     para(x+13,y+154,function,cw-26,9.2,INK,13)
     txt(x+13,y+173,result,8.9,True,color)

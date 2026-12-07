@@ -61,7 +61,7 @@ export function reduce(s,action,value){
  }
  if(action==='task-toggle'){const id=Number(value);if(Number.isInteger(id)&&id>=0&&id<inspectionTasks.length){n.checked=n.checked.includes(id)?n.checked.filter(x=>x!==id):[...n.checked,id];n.notice=n.checked.length+' / 12 inspections completed';}}
  if(action==='risk-close'){const id=Number(value);if([0,1,2].includes(id)&&!n.closedRisks.includes(id))n.closedRisks.push(id);n.notice='Corrective action completed';}
- if(action==='pipeline-run'){n.runs++;n.notice='Sample pipeline #'+n.runs+' · PLC → Kafka → HDFS → Analytics · Success';}
+ if(action==='pipeline-run'){n.runs++;n.notice='Sample pipeline #'+n.runs+' · ERP → Kafka → HDFS → Analytics · Success';}
  if(action==='doc-select'&&n.documents.some(x=>x.id===value)){n.document=value;n.attachment=false;}
  if(['approve','return','request-info'].includes(action)){const d=n.documents.find(x=>x.id===n.document);d.status=action==='approve'?'Approved':action==='return'?'Returned':'Info Requested';n.notice=d.title+' · '+d.status;}
  if(action==='attachment')n.attachment=!n.attachment;

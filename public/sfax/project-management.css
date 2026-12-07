@@ -87,3 +87,14 @@ html{scroll-padding-top:var(--sf-header-offset,100px)}
 .pm-responsibility-grid .pm-detail-output{margin-top:10px;font-size:14px;line-height:1.75;color:#326b53}
 .pm-detail-output>span{display:block;margin-bottom:2px;color:#60777d;font-size:12px}
 @media(max-width:760px){.pm-responsibilities{margin-top:28px;padding-top:26px}.pm-detail-heading h3{font-size:22px}.pm-detail-heading>p{font-size:15px}.pm-responsibility-grid{grid-template-columns:1fr;gap:24px}.pm-responsibility-grid>li{grid-template-columns:23px minmax(0,1fr);gap:10px}}
+
+/* One accountable delivery team, from requirements through operation. */
+.pm-delivery-summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:32px 36px;background:#edf5f1;border:1px solid #b9d5c8;border-radius:10px}
+.pm-delivery-identity .pm-role{margin:0 0 14px;color:#286d54}
+.pm-delivery-identity h3{margin:0 0 14px;font-size:28px;font-weight:600;letter-spacing:-.035em;line-height:1.45;color:#173747}
+.pm-delivery-identity>p:last-child{margin:0;font-size:16px;line-height:1.85;color:#526b74;word-break:keep-all}
+.pm-delivery-scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;list-style:none;margin:0;padding:0}
+.pm-delivery-scope li{font-size:16px;line-height:1.8;color:#32684f;word-break:keep-all;padding-left:14px;position:relative}
+.pm-delivery-scope li:before{content:' ';position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:#6c9e87}
+@media(max-width:1000px){.pm-delivery-summary{gap:28px;padding:28px}.pm-delivery-scope{grid-template-columns:1fr;gap:10px}}
+@media(max-width:760px){.pm-delivery-summary{grid-template-columns:1fr;gap:24px;padding:24px}.pm-delivery-identity h3{font-size:25px}.pm-delivery-scope{gap:10px}}
